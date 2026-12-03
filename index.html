@@ -8,7 +8,7 @@
     try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
   <title>Aravind Suresh · Robotics Engineer</title>
-  <meta name="description" content="Aravind Suresh, robotics engineer and M.Sc. Autonomy Technologies student at FAU Erlangen-Nürnberg. ROS 2, manipulation, navigation, perception and robot learning on real and simulated robots." />
+  <meta name="description" content="Aravind Suresh, robotics engineer and M.Sc. Autonomy Technologies student at FAU Erlangen-Nürnberg. ROS 2, manipulation, navigation, perception and robot learning on real and simulated robots; winner of the Hugging Face Desk Hero track at HackLab #2 Berlin." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Cpath d='M9 26h14M16 23l-4-9 9-4v6' stroke='%23ededef' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='14' r='2' fill='%23ff7a45'/%3E%3Ccircle cx='21' cy='10' r='2' fill='%23ff7a45'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -230,13 +230,13 @@
 
     /* ── 02 Work ────────────────────────────── */
     .work { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: stretch; }
-    .work-side { display: flex; flex-direction: column; gap: 1.4rem; min-width: 0; }
+    .work-side { display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; }
     .work-side .head-row { margin-bottom: 0; }
-    .tabs { display: flex; flex-direction: column; gap: 0.5rem; }
+    .tabs { display: flex; flex-direction: column; gap: 0.4rem; }
     .tab {
       text-align: left; cursor: pointer; width: 100%;
       display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0.2rem 0.75rem;
-      padding: 0.85rem 1rem; border-radius: 12px;
+      padding: 0.45rem 0.9rem; border-radius: 12px;
       border: 1px solid var(--line); background: transparent;
       transition: border-color 0.2s, background 0.2s;
     }
@@ -244,9 +244,9 @@
     .tab[aria-selected="true"] { border-color: var(--accent); background: var(--surface); }
     .tab .n { grid-row: span 2; font-family: var(--mono); font-size: 13px; color: var(--faint); padding-top: 2px; }
     .tab[aria-selected="true"] .n { color: var(--accent); }
-    .tab .t { font-size: 16px; font-weight: 500; line-height: 1.35; }
+    .tab .t { font-size: 15px; font-weight: 500; line-height: 1.3; }
     .tab .k { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-    .earlier { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.75rem; }
+    .earlier { margin-top: auto; padding-top: 0.85rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.75rem; }
     .earlier p { font-size: 14px; line-height: 1.55; color: var(--muted); }
     .earlier p b { color: var(--text); font-weight: 500; }
     .repo-link {
@@ -363,7 +363,10 @@
       .panel { gap: 0.65rem; }
       .panel > p { font-size: 15px; line-height: 1.55; }
       .fact b { font-size: 1.2rem; }
-      .tab { padding: 0.65rem 0.9rem; }
+      .tab { padding: 0.45rem 0.8rem; }
+      .tab .k { display: none; }
+      .panel-bottom .pipeline { display: none; }
+      .shot img { height: 64px; }
       .stop { gap: 0.5rem; }
       .stop ul { font-size: 14px; gap: 0.3rem; }
       .skill { gap: 0.6rem; padding: 1rem 1.2rem; }
@@ -390,7 +393,7 @@
       .work { gap: 1rem; }
       .work-side { display: contents; }
       .work > .slide { order: 2; }
-      .tabs { flex-direction: row; gap: 0.5rem; }
+      .tabs { flex-direction: row; flex-wrap: wrap; gap: 0.5rem; }
       .tab { width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; border-color: var(--line-2); }
       .tab .t, .tab .k { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
       .tab .n { padding: 0; color: var(--text); }
@@ -469,6 +472,7 @@
             <p class="lede rise" style="--i:2">
               M.Sc. student in Autonomy Technologies at <strong>FAU Erlangen-Nürnberg</strong> and Gold Medal Mechatronics graduate.
               I build ROS&nbsp;2 software for manipulators and mobile robots, and train robot policies in simulation.
+              In November 2026 I competed in three robotics hackathons and won the <strong>Hugging Face track in Berlin</strong>.
             </p>
             <div class="links rise" style="--i:3">
               <a class="btn primary" href="#work">View work</a>
@@ -547,6 +551,7 @@
         <div class="creds rise" style="--i:4">
           <div><b>M.Sc. Autonomy Tech.</b><span>FAU Erlangen-Nürnberg</span></div>
           <div><b>Gold Medal · Rank 1</b><span>B.Eng. Mechatronics</span></div>
+          <div><b>Hackathon winner</b><span>HF Desk Hero · Berlin 2026</span></div>
           <div><b>ROS 2 · MoveIt 2 · SmolVLA</b><span>current stack</span></div>
         </div>
         <a class="next" href="#work"><span><b>01</b> / 05</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i><span class="to">Scroll to Work</span></a>
@@ -565,17 +570,26 @@
               </div>
             </div>
             <div class="tabs rise" style="--i:1" role="tablist" aria-label="Projects" aria-orientation="vertical">
-              <button class="tab" type="button" role="tab" id="tab-vla" aria-controls="p-vla" aria-selected="true">
-                <span class="n">01</span><span class="t">Surgical instrument handover with SmolVLA</span><span class="k">Personal project · 2026</span>
+              <button class="tab" type="button" role="tab" id="tab-orchestra" aria-controls="p-orchestra" aria-selected="true">
+                <span class="n">01</span><span class="t">Orchestra: plug-and-produce robot arms</span><span class="k">Hackathon winner · Berlin · 2026</span>
+              </button>
+              <button class="tab" type="button" role="tab" id="tab-ultron" aria-controls="p-ultron" aria-selected="false" tabindex="-1">
+                <span class="n">02</span><span class="t">ULTRON: site safety patrol on a Unitree B2</span><span class="k">Hackathon · Aachen · 2026</span>
+              </button>
+              <button class="tab" type="button" role="tab" id="tab-sepazu" aria-controls="p-sepazu" aria-selected="false" tabindex="-1">
+                <span class="n">03</span><span class="t">Sepazu: guest-service robot for a spa</span><span class="k">Hackathon · Leukerbad · 2026</span>
+              </button>
+              <button class="tab" type="button" role="tab" id="tab-vla" aria-controls="p-vla" aria-selected="false" tabindex="-1">
+                <span class="n">04</span><span class="t">Surgical instrument handover, SmolVLA</span><span class="k">Personal project · 2026</span>
               </button>
               <button class="tab" type="button" role="tab" id="tab-ur5e" aria-controls="p-ur5e" aria-selected="false" tabindex="-1">
-                <span class="n">02</span><span class="t">Vision-guided AprilTag sorting with a UR5e</span><span class="k">Personal project · 2026</span>
+                <span class="n">05</span><span class="t">AprilTag sorting with a UR5e</span><span class="k">Personal project · 2026</span>
               </button>
               <button class="tab" type="button" role="tab" id="tab-husky" aria-controls="p-husky" aria-selected="false" tabindex="-1">
-                <span class="n">03</span><span class="t">Autonomous navigation with a Husky AGV</span><span class="k">FAU team project · since Apr 2026</span>
+                <span class="n">06</span><span class="t">Husky AGV navigation</span><span class="k">FAU team project · since Apr 2026</span>
               </button>
               <button class="tab" type="button" role="tab" id="tab-fruit" aria-controls="p-fruit" aria-selected="false" tabindex="-1">
-                <span class="n">04</span><span class="t">Machine-vision 3-DOF fruit sorting robot</span><span class="k">B.Eng. project</span>
+                <span class="n">07</span><span class="t">Machine-vision fruit sorting robot</span><span class="k">B.Eng. project</span>
               </button>
             </div>
             <div class="earlier rise" style="--i:2">
@@ -585,7 +599,99 @@
           </div>
 
           <div class="slide" style="--i:1">
-            <article class="panel" role="tabpanel" id="p-vla" aria-labelledby="tab-vla">
+            <article class="panel" role="tabpanel" id="p-orchestra" aria-labelledby="tab-orchestra">
+              <div class="panel-top">
+                <p class="meta"><span class="status"><span class="dot"></span>Winner · HF Desk Hero</span><span>HackLab #2 Berlin · Nov 2026</span><span>Team of 6</span></p>
+                <a class="gh" href="https://github.com/termvato/HFTeamA" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg>HFTeamA ↗</a>
+              </div>
+              <h3>Orchestra: plug-and-produce orchestration for teams of low-cost robot arms</h3>
+              <figure class="shot">
+                <img src="assets/orchestra-dashboard.jpg" width="1792" height="224" loading="lazy" alt="The Orchestra dashboard during a run: two arm nodes working, 2 of 12 objects sorted, 49 seconds left, and the predicted batch time with one to four arms">
+              </figure>
+              <p>
+                Build a skill once for one arm, plug in more arms, and Orchestra splits the work by reach and time and <strong>re-plans live</strong> when an arm joins, a grasp misses or an arm drops out.
+                I built the <strong>Orchestra dashboard</strong> (live arm views, plan-vs-actual Gantt, finish time with N arms), the <strong>Qwen3-VL perception layer</strong>,
+                ArUco calibration and tag-based box detection, the reach model that assigns objects to arms, and the real-arm integration with a 1.7× faster IK.
+              </p>
+              <div class="facts">
+                <div class="fact"><b>5 / 5</b><span>objects in 106 s, 2 real arms</span></div>
+                <div class="fact"><b>&lt; 1 s</b><span>for a new arm to join</span></div>
+                <div class="fact"><b>1.7×</b><span>faster IK</span></div>
+              </div>
+              <div class="panel-bottom">
+                <div class="pipeline">camera<i>→</i>tags · Qwen3-VL<i>→</i>reach model<i>→</i>HEFT / CP-SAT<i>→</i>executor + locks<i>→</i>SO-101 arms</div>
+                <div class="panel-row">
+                  <p class="stack"><span>Python</span><span>FastAPI</span><span>LeRobot</span><span>Qwen3-VL</span><span>OpenCV</span><span>OR-Tools</span></p>
+                  <div class="card-links">
+                    <a href="https://termvato.github.io/HFTeamA/deck/" target="_blank" rel="noopener">Pitch deck ↗</a>
+                    <a href="https://termvato.github.io/HFTeamA/video/" target="_blank" rel="noopener">Video ↗</a>
+                    <a href="https://termvato.github.io/HFTeamA/map.html" target="_blank" rel="noopener">System map ↗</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel" role="tabpanel" id="p-ultron" aria-labelledby="tab-ultron" hidden>
+              <div class="panel-top">
+                <p class="meta"><span>CTRL Hackathon, RWTH Aachen · Nov 2026</span><span>Team of 5</span></p>
+                <a class="gh" href="https://github.com/VivekSai07/site-safety-patrol-ULTRON" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg>ULTRON ↗</a>
+              </div>
+              <h3>ULTRON: a Unitree B2 that inspects construction-site ladders and fills in the safety checklists</h3>
+              <figure class="shot">
+                <img src="assets/ultron-dashboard.jpg" width="1792" height="224" loading="lazy" alt="The ULTRON dashboard in German: ladder 1 flagged with damage to the feet next to a site plan with two flagged ladders and the robot's route">
+              </figure>
+              <p>
+                The B2 walks the site, finds every ladder and the fire and first-aid equipment, and fills in the construction company's checklists with a photo as evidence for each point.
+                I built the <strong>dashboard site workers use</strong>: a live site plan with ladder, robot and history views, plain-language verdicts in German and English, alerts that stay open until acknowledged,
+                and <strong>2D goal poses sent to Nav2</strong>. I encoded nesseler's ladder form and five site checklists as data, export each ladder's report onto the <strong>original PDF form</strong>,
+                and enforce at the API that the robot only pre-screens: it never marks a ladder safe.
+              </p>
+              <div class="facts">
+                <div class="fact"><b>23</b><span>ladder-form items</span></div>
+                <div class="fact"><b>92</b><span>checklist rows, 23 for the robot</span></div>
+                <div class="fact"><b>DE / EN</b><span>260 strings each</span></div>
+              </div>
+              <div class="panel-bottom">
+                <div class="pipeline">B2 camera<i>→</i>detector + VLM<i>→</i>verdict rules<i>→</i>FastAPI + SSE<i>→</i>dashboard<i>→</i>PDF form</div>
+                <div class="panel-row">
+                  <p class="stack"><span>Python</span><span>FastAPI</span><span>Pydantic</span><span>ReportLab</span><span>ROS 2 / Nav2</span><span>MuJoCo</span><span>JavaScript</span></p>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel" role="tabpanel" id="p-sepazu" aria-labelledby="tab-sepazu" hidden>
+              <div class="panel-top">
+                <p class="meta"><span>Leukerbad Robotics Hackathon, CH · Nov 2026</span><span>Team of 8</span></p>
+                <a class="gh" href="https://github.com/SamanGharagozlou/SafetyAI" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg>SafetyAI ↗</a>
+              </div>
+              <h3>Sepazu: a guest-service robot for a Swiss thermal spa on an AgiBot D1 quadruped</h3>
+              <figure class="shot">
+                <img src="assets/sepazu-d1.jpg" width="1792" height="224" loading="lazy" alt="The AgiBot D1 wheeled quadruped with a QR code on its back, next to a projected Welcome sign at the spa entrance">
+              </figure>
+              <p>
+                A wheeled quadruped deployed in a working thermal spa: guests scan a QR code, talk to it from their phone, get answers and are walked to where they want to go, while a <strong>Jetson Orin</strong> edge layer monitors the robot.
+                I gave it <strong>body language</strong>: a gesture library (nod, shake, tilt, bow, wiggle, greet…) on the SDK's attitude control, where each gesture is a chain of <strong>half-sine rate segments</strong>
+                that cancel on every axis, so the body always returns to its start pose. They stream through the <strong>ROS&nbsp;2 bridge</strong>. I also built the pitch deck and the technical documentation.
+              </p>
+              <div class="facts">
+                <div class="fact"><b>8 + greet</b><span>gestures and sequences</span></div>
+                <div class="fact"><b>0.45 rad/s</b><span>peak rate, under SDK limit</span></div>
+                <div class="fact"><b>50 Hz</b><span>rate streaming</span></div>
+              </div>
+              <div class="panel-bottom">
+                <div class="pipeline">gesture table<i>→</i>half-sine rates<i>→</i>net-zero check<i>→</i>/attitude_cmd<i>→</i>D1 bridge<i>→</i>attitudeControl</div>
+                <div class="panel-row">
+                  <p class="stack"><span>ROS 2 Humble</span><span>Python</span><span>AgiBot D1 SDK</span><span>Jetson Orin</span><span>Docker</span></p>
+                  <div class="card-links">
+                    <a href="https://youtu.be/R41dpTOY1Mg" target="_blank" rel="noopener">Demo video ↗</a>
+                    <a href="https://github.com/SamanGharagozlou/SafetyAI/blob/main/pitch_deck/sepazu_pitch.pdf" target="_blank" rel="noopener">Pitch deck ↗</a>
+                    <a href="https://github.com/SamanGharagozlou/SafetyAI/blob/main/ros2_ws/src/agibot_d1_bridge/agibot_d1_bridge/d1w_gestures.py" target="_blank" rel="noopener">Gesture library ↗</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel" role="tabpanel" id="p-vla" aria-labelledby="tab-vla" hidden>
               <div class="panel-top">
                 <p class="meta"><span>2026</span><span>Personal project</span></p>
                 <a class="gh" href="https://github.com/aravinds1610/mujoco_cathlab_vla" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg>mujoco_cathlab_vla ↗</a>
@@ -702,6 +808,7 @@
               <li>Robotics, control, motion planning and perception</li>
               <li>Robot dynamics and numerical optimisation</li>
               <li>Team member on the FAU Husky AGV navigation project</li>
+              <li>Three robotics hackathons in Nov 2026: Leukerbad, Berlin (track winner), Aachen</li>
             </ul>
           </article>
           <article class="stop slide" style="--i:2">
@@ -759,17 +866,17 @@
         </div>
         <div class="skills">
           <section class="skill rise" style="--i:1"><div class="skill-top"><h3>Robotics</h3><span>01</span></div>
-            <ul><li>ROS 2</li><li>MoveIt 2 + cuMotion</li><li>ros2_control</li><li>Navigation &amp; SLAM</li><li>Motion planning</li><li>Point cloud processing</li></ul></section>
+            <ul><li>ROS 2</li><li>MoveIt 2 + cuMotion</li><li>ros2_control</li><li>Navigation &amp; SLAM / Nav2</li><li>Multi-arm scheduling</li><li>Legged robots<em>B2, D1</em></li></ul></section>
           <section class="skill rise" style="--i:2"><div class="skill-top"><h3>Perception</h3><span>02</span></div>
-            <ul><li>CNNs</li><li>OpenCV</li><li>AprilTag pose estimation</li><li>Radar, lidar, RGB integration</li><li>PyTorch / TensorFlow<em>basic</em></li></ul></section>
+            <ul><li>CNNs</li><li>OpenCV</li><li>AprilTag / ArUco pose estimation</li><li>Vision-language models<em>Qwen3-VL</em></li><li>Radar, lidar, RGB integration</li><li>PyTorch / TensorFlow<em>basic</em></li></ul></section>
           <section class="skill rise" style="--i:3"><div class="skill-top"><h3>Robot learning</h3><span>03</span></div>
-            <ul><li>SmolVLA fine-tuning</li><li>Behaviour cloning</li><li>LeRobot datasets</li><li>Synthetic data generation</li><li>Hugging Face Hub</li></ul></section>
+            <ul><li>SmolVLA fine-tuning</li><li>Behaviour cloning</li><li>LeRobot datasets, SO-101 arms</li><li>Synthetic data generation</li><li>Hugging Face Hub</li></ul></section>
           <section class="skill rise" style="--i:4"><div class="skill-top"><h3>Simulation</h3><span>04</span></div>
             <ul><li>Isaac Sim</li><li>MuJoCo / NVIDIA Newton</li><li>Gazebo</li><li>RViz</li><li>CARLA<em>basic</em></li></ul></section>
           <section class="skill rise" style="--i:5"><div class="skill-top"><h3>Programming</h3><span>05</span></div>
-            <ul><li>Python</li><li>Embedded C</li><li>C++<em>basic / coursework</em></li></ul></section>
+            <ul><li>Python</li><li>JavaScript</li><li>Embedded C</li><li>C++<em>basic / coursework</em></li></ul></section>
           <section class="skill rise" style="--i:6"><div class="skill-top"><h3>Tools</h3><span>06</span></div>
-            <ul><li>Docker</li><li>Git</li><li>Linux</li><li>REST APIs</li></ul></section>
+            <ul><li>Docker</li><li>Git</li><li>Linux</li><li>FastAPI / REST APIs</li><li>Live dashboards<em>SSE</em></li></ul></section>
           <section class="skill rise" style="--i:7"><div class="skill-top"><h3>Industrial</h3><span>07</span></div>
             <ul><li>PLC / Siemens TIA Portal</li><li>CAN-Bus<em>theory</em></li></ul></section>
           <section class="skill rise" style="--i:8"><div class="skill-top"><h3>Languages</h3><span>08</span></div>
