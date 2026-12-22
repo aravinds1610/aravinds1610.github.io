@@ -3,969 +3,405 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="dark light" />
+  <meta name="color-scheme" content="dark" />
   <script>
-    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+    // Dark unless the visitor has chosen light here
+    document.documentElement.dataset.theme = 'dark';
+    try { if (localStorage.getItem('site-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
   </script>
   <title>Aravind Suresh · Robotics Engineer</title>
-  <meta name="description" content="Aravind Suresh, robotics engineer and M.Sc. Autonomy Technologies student at FAU Erlangen-Nürnberg. ROS 2, manipulation, navigation, perception and robot learning on real and simulated robots; winner of the Hugging Face Desk Hero track at HackLab #2 Berlin." />
+  <meta content="Aravind Suresh, robotics engineer and M.Sc. Autonomy Technologies student at FAU Erlangen-Nürnberg. ROS 2, manipulation, navigation, perception and robot learning on real and simulated robots; winner of the Hugging Face Desk Hero track at HackLab #2 Berlin." name="description"/>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Cpath d='M9 26h14M16 23l-4-9 9-4v6' stroke='%23ededef' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='14' r='2' fill='%23ff7a45'/%3E%3Ccircle cx='21' cy='10' r='2' fill='%23ff7a45'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      color-scheme: dark;
-      --bg:      #0b0b0c;
-      --surface: #121214;
-      --line:    rgba(255, 255, 255, 0.08);
-      --line-2:  rgba(255, 255, 255, 0.16);
-      --text:    #ededef;
-      --muted:   #9a9aa2;
-      --faint:   #8b8b93;
-      --accent:  #ff7a45;
-      --accent-ring: rgba(255, 122, 69, 0.15);
-      --header-bg:   rgba(11, 11, 12, 0.82);
-      --arm-line:    rgba(255, 255, 255, 0.18);
-      --on-text: #0b0b0c;
-      --sans: 'Inter', system-ui, -apple-system, sans-serif;
-      --mono: 'JetBrains Mono', ui-monospace, monospace;
-      --pad: clamp(1rem, 3vw, 2.5rem);
-      --head: 72px;
-      --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-
-    @media (prefers-color-scheme: light) {
-      :root:not([data-theme="dark"]) {
-        color-scheme: light;
-        --bg:      #f3ece0;
-        --surface: #ebe2d3;
-        --line:    rgba(70, 45, 20, 0.10);
-        --line-2:  rgba(70, 45, 20, 0.20);
-        --text:    #2b2520;
-        --muted:   #5c5348;
-        --faint:   #6b6053;
-        --accent:  #b0461a;
-        --accent-ring: rgba(176, 70, 26, 0.15);
-        --header-bg:   rgba(243, 236, 224, 0.88);
-        --arm-line:    rgba(70, 45, 20, 0.34);
-        --on-text: #f3ece0;
-      }
-    }
-
-    :root[data-theme="light"] {
-      color-scheme: light;
-      --bg:      #f3ece0;
-      --surface: #ebe2d3;
-      --line:    rgba(70, 45, 20, 0.10);
-      --line-2:  rgba(70, 45, 20, 0.20);
-      --text:    #2b2520;
-      --muted:   #5c5348;
-      --faint:   #6b6053;
-      --accent:  #b0461a;
-      --accent-ring: rgba(176, 70, 26, 0.15);
-      --header-bg:   rgba(243, 236, 224, 0.88);
-      --arm-line:    rgba(70, 45, 20, 0.34);
-      --on-text: #f3ece0;
-    }
-
-    /* Full-screen sections with plain, continuous scrolling; nav links glide to a section */
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: 17px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    main { overflow-x: clip; }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; color: inherit; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-    .mono { font-family: var(--mono); }
-
-    /* ── Header ─────────────────────────────── */
-    .site-header {
-      position: fixed; inset: 0 0 auto 0; z-index: 50;
-      height: var(--head);
-      padding-inline: var(--pad);
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-      background: var(--header-bg);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-    .brand { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
-    .brand span { color: var(--accent); }
-    .header-right { display: flex; align-items: center; gap: 2.25rem; }
-    .site-header nav ul { list-style: none; display: flex; gap: 2.25rem; }
-    .site-header nav a { color: var(--muted); font-size: 15px; transition: color 0.2s; }
-    .site-header nav a:hover, .site-header nav a[aria-current="true"] { color: var(--text); }
-
-    .theme-toggle {
-      width: 44px; height: 44px; border-radius: 10px;
-      border: 1px solid var(--line-2); background: transparent; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
-    .theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
-    .icon-moon { display: none; }
-    :root[data-theme="light"] .icon-sun { display: none; }
-    :root[data-theme="light"] .icon-moon { display: block; }
-    @media (prefers-color-scheme: light) {
-      :root:not([data-theme="dark"]) .icon-sun { display: none; }
-      :root:not([data-theme="dark"]) .icon-moon { display: block; }
-    }
-
-    /* ── Page indicator ─────────────────────── */
-    .pager {
-      position: fixed; z-index: 40;
-      right: var(--pad); top: 50%; transform: translateY(-50%);
-      display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem;
-    }
-    .pager a {
-      display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem;
-      min-height: 32px; min-width: 44px;
-      font-family: var(--mono); font-size: 12px; color: var(--text);
-    }
-    .pager a span { opacity: 0; transform: translateX(6px); transition: opacity 0.25s, transform 0.25s; }
-    .pager a::after {
-      content: ''; width: 10px; height: 3px; border-radius: 2px;
-      background: var(--line-2); transition: width 0.3s var(--ease-out), background 0.3s;
-    }
-    .pager a:hover::after { background: var(--muted); }
-    .pager a[aria-current="true"]::after { width: 28px; background: var(--accent); }
-    .pager a:hover span, .pager a:focus-visible span { opacity: 1; transform: none; }
-
-    /* ── Screens ────────────────────────────── */
-    .screen {
-      min-height: 100vh; min-height: 100svh;
-      display: flex; flex-direction: column;
-      padding: var(--head) calc(var(--pad) + 96px) 0 var(--pad);
-    }
-    .screen-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(1.5rem, 4vh, 2.75rem); min-height: 0; }
-    .screen-foot {
-      flex-shrink: 0; min-height: 72px;
-      display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; flex-wrap: wrap;
-      margin-right: -96px;
-    }
-    .screen-foot.ruled { border-top: 1px solid var(--line); min-height: 96px; }
-
-    .next {
-      margin-left: auto;
-      display: inline-flex; align-items: center; gap: 0.85rem;
-      min-height: 44px;
-      font-family: var(--mono); font-size: 13px; color: var(--muted);
-      transition: color 0.2s;
-    }
-    .next b { font-weight: 400; color: var(--text); }
-    .next i {
-      width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-2);
-      display: inline-flex; align-items: center; justify-content: center; font-style: normal;
-      transition: border-color 0.2s;
-    }
-    .next svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-    .next:hover { color: var(--accent); }
-    .next:hover i { border-color: var(--accent); }
-    #top .next svg { animation: cue 1.8s ease-in-out infinite; }
-    @keyframes cue { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(5px); opacity: 0.5; } }
-
-    .label { font-family: var(--mono); font-size: 13px; color: var(--muted); }
-    .head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: clamp(1.5rem, 4vh, 2.75rem); }
-    .head-row > div { display: flex; flex-direction: column; gap: 0.6rem; }
-    .head-row p:not(.label) { color: var(--muted); max-width: 30rem; }
-    h2 { font-size: clamp(2.25rem, min(4.5vw, 7vh), 3.25rem); line-height: 1; font-weight: 700; letter-spacing: -0.035em; }
-
-    .btn {
-      display: inline-flex; align-items: center; gap: 0.6rem;
-      height: 52px; padding: 0 1.4rem; border-radius: 10px;
-      border: 1px solid var(--line-2); font-size: 16px; font-weight: 500;
-      transition: border-color 0.2s, color 0.2s, background 0.2s;
-    }
-    .btn:hover { border-color: var(--accent); color: var(--accent); }
-    .btn.primary { background: var(--text); color: var(--on-text); border-color: var(--text); }
-    .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--on-text); }
-    .btn svg, .gh svg { width: 17px; height: 17px; fill: currentColor; flex-shrink: 0; }
-
-    /* ── 01 Hero ────────────────────────────── */
-    .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 3rem); align-items: center; }
-    .hero-copy { display: flex; flex-direction: column; gap: clamp(1.1rem, 3vh, 1.75rem); }
-    .eyebrow { display: flex; align-items: center; gap: 0.6rem; font-family: var(--mono); font-size: 14px; color: var(--muted); }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-ring); }
-    h1 { font-size: clamp(3.25rem, min(8vw, 12.5vh), 7rem); line-height: 0.95; font-weight: 700; letter-spacing: -0.045em; }
-    .lede { max-width: 39rem; font-size: clamp(1.1rem, min(1.6vw, 2.5vh), 1.375rem); line-height: 1.55; color: var(--muted); }
-    .lede strong { color: var(--text); font-weight: 500; }
-    .links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-
-    .arm { width: 100%; max-width: min(560px, 62vh); justify-self: center; }
-    .arm svg { width: 100%; height: auto; display: block; }
-    .arm .outline { stroke: var(--arm-line); }
-    .arm .fill    { stroke: var(--bg); }
-    .arm .solid   { fill: var(--bg); }
-    .arm .joint   { fill: var(--bg); stroke: var(--muted); }
-    .arm .core    { fill: var(--accent); }
-    .arm .label   { fill: var(--faint); font-family: var(--mono); font-size: 10px; }
-    .arm .ground  { stroke: var(--arm-line); }
-    .arm .part    { fill: none; stroke: var(--muted); }
-    .arm .path    { stroke: var(--accent); fill: none; opacity: 0.7; }
-    .caption { margin-top: 0.4rem; text-align: center; font-size: 12px; color: var(--faint); }
-
-    @keyframes q2 { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-5deg); } }
-    @keyframes q3 { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(7deg); } }
-    @keyframes q5 { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-3deg); } }
-    @keyframes grip { 0%, 40%, 100% { transform: translateX(0); } 55%, 85% { transform: translateX(3px); } }
-    @keyframes grip-l { 0%, 40%, 100% { transform: translateX(0); } 55%, 85% { transform: translateX(-3px); } }
-
-    .creds { display: flex; gap: 1rem 3.5rem; flex-wrap: wrap; padding-block: 1rem; }
-    .creds div { display: flex; flex-direction: column; gap: 0.15rem; }
-    .creds b { font-size: 18px; font-weight: 600; }
-    .creds span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-
-    /* ── 02 Work ────────────────────────────── */
-    .work { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: stretch; }
-    .work-side { display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; }
-    .work-side .head-row { margin-bottom: 0; }
-    .tabs { display: flex; flex-direction: column; gap: 0.4rem; }
-    .tab {
-      text-align: left; cursor: pointer; width: 100%;
-      display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0.2rem 0.75rem;
-      padding: 0.45rem 0.9rem; border-radius: 12px;
-      border: 1px solid var(--line); background: transparent;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .tab:hover { border-color: var(--line-2); }
-    .tab[aria-selected="true"] { border-color: var(--accent); background: var(--surface); }
-    .tab .n { grid-row: span 2; font-family: var(--mono); font-size: 13px; color: var(--faint); padding-top: 2px; }
-    .tab[aria-selected="true"] .n { color: var(--accent); }
-    .tab .t { font-size: 15px; font-weight: 500; line-height: 1.3; }
-    .tab .k { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-    .earlier { margin-top: auto; padding-top: 0.85rem; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.75rem; }
-    .earlier p { font-size: 14px; line-height: 1.55; color: var(--muted); }
-    .earlier p b { color: var(--text); font-weight: 500; }
-    .repo-link {
-      align-self: flex-start; display: inline-flex; align-items: center; gap: 0.6rem;
-      height: 44px; padding: 0 1rem; border-radius: 10px; border: 1px solid var(--line-2);
-      font-family: var(--mono); font-size: 13px; transition: border-color 0.2s, color 0.2s;
-    }
-    .repo-link svg { width: 16px; height: 16px; fill: currentColor; }
-    .repo-link:hover { border-color: var(--accent); color: var(--accent); }
-
-    .panel {
-      min-width: 0;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-      padding: clamp(1.2rem, 2vw, 1.75rem);
-      display: flex; flex-direction: column; gap: clamp(0.7rem, 1.7vh, 1rem);
-    }
-    .panel[hidden] { display: none; }
-    .panel.in { animation: panel-in 0.45s var(--ease-out); }
-    @keyframes panel-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
-    .panel-top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; min-height: 36px; flex-wrap: wrap; }
-    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.9rem; font-family: var(--mono); font-size: 13px; color: var(--muted); }
-    .status { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--accent); }
-    .status .dot { width: 6px; height: 6px; box-shadow: none; }
-    .gh {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      height: 36px; padding: 0 0.85rem; border-radius: 8px; border: 1px solid var(--line-2);
-      font-family: var(--mono); font-size: 13px; white-space: nowrap;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .gh svg { width: 15px; height: 15px; }
-    .gh:hover { border-color: var(--accent); color: var(--accent); }
-    .private { font-family: var(--mono); font-size: 13px; color: var(--faint); }
-    .panel h3 { font-size: clamp(1.2rem, min(1.8vw, 2.9vh), 1.6rem); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; max-width: 52rem; }
-    .shot img { display: block; width: 100%; height: clamp(60px, 9.5vh, 88px); object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
-    .shot figcaption { margin-top: 0.4rem; font-family: var(--mono); font-size: 12px; color: var(--faint); }
-    .panel > p { color: var(--muted); max-width: 54rem; font-size: 16px; line-height: 1.55; }
-    .panel > p strong { color: var(--text); font-weight: 500; }
-    .facts { display: flex; flex-wrap: wrap; gap: 0.75rem 3rem; }
-    .fact { display: flex; flex-direction: column; }
-    .fact b { font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 600; letter-spacing: -0.02em; }
-    .fact span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-    .panel-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 0.85rem; }
-    .pipeline {
-      font-family: var(--mono); font-size: 13px; line-height: 1.8; color: var(--muted);
-      background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
-      padding: 0.7rem 0.9rem; overflow-wrap: anywhere;
-    }
-    .pipeline i { font-style: normal; color: var(--accent); padding: 0 0.35rem; }
-    .panel-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; flex-wrap: wrap; }
-    .stack { font-family: var(--mono); font-size: 13px; color: var(--muted); }
-    .stack span:not(:last-child)::after { content: ' · '; color: var(--line-2); }
-    .card-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .card-links a {
-      display: inline-flex; align-items: center; height: 36px; padding: 0 0.75rem;
-      border: 1px solid var(--line); border-radius: 8px;
-      font-family: var(--mono); font-size: 12px; color: var(--muted);
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .card-links a:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* ── 03 Background ──────────────────────── */
-    .timeline { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
-    .timeline::before { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--line-2); }
-    .stop { position: relative; display: flex; flex-direction: column; gap: 0.7rem; min-width: 0; }
-    .stop .pin { width: 15px; height: 15px; border-radius: 50%; background: var(--bg); border: 1px solid var(--muted); }
-    .stop.now .pin { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 6px var(--accent-ring); }
-    .stop .when { margin-top: 0.35rem; font-family: var(--mono); font-size: 13px; color: var(--muted); }
-    .stop.now .when { color: var(--accent); }
-    .stop h3 { font-size: clamp(1.1rem, 1.5vw, 1.375rem); line-height: 1.3; font-weight: 600; letter-spacing: -0.015em; }
-    .stop .org { font-size: 15px; }
-    .stop .place { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-    .stop ul { padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 15px; line-height: 1.55; color: var(--muted); margin-top: 0.3rem; }
-    .badge {
-      align-self: flex-start; margin-top: 0.3rem;
-      display: inline-flex; align-items: center; height: 32px; padding: 0 0.75rem;
-      border-radius: 8px; border: 1px solid var(--accent); color: var(--accent);
-      font-family: var(--mono); font-size: 12px;
-    }
-
-    /* ── 04 Skills ──────────────────────────── */
-    .skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-    .skill { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: clamp(1.1rem, 2.5vh, 1.5rem); display: flex; flex-direction: column; gap: 0.85rem; min-width: 0; }
-    .skill-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
-    .skill h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
-    .skill-top span { font-family: var(--mono); font-size: 12px; color: var(--faint); }
-    .skill ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 15px; line-height: 1.4; }
-    .skill li em { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--faint); margin-left: 0.4rem; }
-
-    /* ── 05 Contact ─────────────────────────── */
-    .contact { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(1.1rem, 3.5vh, 2.25rem); }
-    .contact h2 { font-size: clamp(3.25rem, min(9.5vw, 14vh), 8rem); line-height: 0.95; letter-spacing: -0.05em; }
-    .contact h2 span { color: var(--accent); }
-    .contact > p:not(.label) { max-width: 40rem; font-size: clamp(1.1rem, min(1.6vw, 2.5vh), 1.375rem); line-height: 1.55; color: var(--muted); }
-    .email {
-      display: inline-flex; align-items: center; gap: 0.9rem; max-width: 100%;
-      font-size: clamp(1.35rem, 2.6vw, 2.25rem); font-weight: 500; letter-spacing: -0.02em;
-      padding-bottom: 0.3rem; border-bottom: 2px solid var(--accent);
-      overflow-wrap: anywhere; transition: color 0.2s;
-    }
-    .email svg { width: 0.8em; height: 0.8em; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-    .email:hover { color: var(--accent); }
-    .copyright { font-family: var(--mono); font-size: 13px; color: var(--muted); }
-
-    /* ── Entrance motion ────────────────────── */
-    .js .rise { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.8s var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
-    .js .slide { opacity: 0; transform: translateX(60px); transition: opacity 0.7s ease, transform 0.8s var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
-    .js .screen.in .rise, .js .screen.in .slide { opacity: 1; transform: none; }
-
-    /* ── Short screens: tighten vertical rhythm so each section still fits one screen ── */
-    @media (min-width: 901px) and (max-height: 820px) {
-      .screen-body { padding-block: 1rem; }
-      .head-row { margin-bottom: 1.25rem; }
-      .shot figcaption { display: none; }
-      .panel { gap: 0.65rem; }
-      .panel > p { font-size: 15px; line-height: 1.55; }
-      .fact b { font-size: 1.2rem; }
-      .tab { padding: 0.45rem 0.8rem; }
-      .tab .k { display: none; }
-      .panel-bottom .pipeline { display: none; }
-      .shot img { height: 64px; }
-      .stop { gap: 0.5rem; }
-      .stop ul { font-size: 14px; gap: 0.3rem; }
-      .skill { gap: 0.6rem; padding: 1rem 1.2rem; }
-      .skill ul { font-size: 14px; gap: 0.3rem; }
-      .screen-foot { min-height: 60px; }
-      .screen-foot.ruled { min-height: 80px; }
-    }
-
-    /* ── Responsive ─────────────────────────── */
-    @media (max-width: 1100px) {
-      .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; }
-      .timeline::before { display: none; }
-      .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 900px) {
-      .screen { padding-right: var(--pad); }
-      .screen-foot { margin-right: 0; }
-      .pager { display: none; }
-      .hero { grid-template-columns: 1fr; }
-      .arm { max-width: min(250px, 26vh); order: -1; justify-self: end; }
-      .caption { display: none; }
-      .work { grid-template-columns: 1fr; }
-      .work { gap: 1rem; }
-      .work-side { display: contents; }
-      .work > .slide { order: 2; }
-      .tabs { flex-direction: row; flex-wrap: wrap; gap: 0.5rem; }
-      .tab { width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; border-color: var(--line-2); }
-      .tab .t, .tab .k { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-      .tab .n { padding: 0; color: var(--text); }
-      .tab[aria-selected="true"] { background: var(--accent); }
-      .tab[aria-selected="true"] .n { color: var(--on-text); }
-      .earlier { order: 3; margin-top: 0; }
-      .work-side .head-row { flex-direction: row; align-items: flex-end; }
-    }
-
-    @media (max-width: 640px) {
-      :root { --head: 60px; }
-      body { font-size: 16px; }
-      .brand { display: none; }
-      .site-header { justify-content: center; }
-      .header-right { gap: 1rem; }
-      .site-header nav ul { gap: 1rem; }
-      .site-header nav a { font-size: 14px; }
-      .timeline { grid-template-columns: 1fr; }
-      .skill { padding: 1rem; }
-      .skill h3 { font-size: 17px; }
-      .skill ul { font-size: 14px; }
-      .creds { gap: 0.75rem 2rem; }
-      .creds b { font-size: 15px; }
-      .facts { gap: 0.75rem 1.75rem; }
-      .panel-row { flex-direction: column; align-items: flex-start; }
-      .next span.to { display: none; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      html { scroll-behavior: auto; }
-      .js .rise, .js .slide { opacity: 1; transform: none; }
-    }
-  </style>
+  <link rel="preload" href="assets/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/site.css" />
+  <script type="importmap">{ "imports": { "three": "./assets/three/three.module.min.js" } }</script>
+  <link rel="modulepreload" href="assets/three/three.module.min.js" />
+  <script type="module" src="assets/js/site.js"></script>
 </head>
 <body>
-  <script>document.body.classList.add('js');</script>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
   </svg>
+  <div class="backdrop" aria-hidden="true"></div>
+  <canvas class="stage" aria-hidden="true"></canvas>
 
   <header class="site-header">
     <a class="brand" href="#top">Aravind Suresh<span>.</span></a>
-    <div class="header-right">
-      <nav aria-label="Sections">
-        <ul>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#background">Background</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <button class="theme-toggle" type="button" aria-label="Switch to light mode">
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-      </button>
-    </div>
+    <nav aria-label="Sections">
+      <ul>
+<li><a href="#work">Work</a></li>
+<li><a href="#background">Background</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+    </nav>
+    <button aria-label="Switch to light mode" class="theme-toggle" type="button">
+<svg aria-hidden="true" class="icon-sun" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+<svg aria-hidden="true" class="icon-moon" viewbox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+</button>
   </header>
 
-  <nav class="pager" aria-label="Pages">
-    <a href="#top" aria-current="true"><span>Home</span></a>
-    <a href="#work"><span>Work</span></a>
-    <a href="#background"><span>Background</span></a>
-    <a href="#skills"><span>Skills</span></a>
-    <a href="#contact"><span>Contact</span></a>
+  <nav class="dock" aria-label="Projects">
+    <a href="#p-orchestra"><b>01</b><span><em>Orchestra: plug-and-produce robot arms</em></span></a>
+    <a href="#p-ultron"><b>02</b><span><em>ULTRON: site safety patrol on a Unitree B2</em></span></a>
+    <a href="#p-sepazu"><b>03</b><span><em>Sepazu: guest-service robot for a spa</em></span></a>
+    <a href="#p-vla"><b>04</b><span><em>Surgical instrument handover, SmolVLA</em></span></a>
+    <a href="#p-ur5e"><b>05</b><span><em>AprilTag sorting with a UR5e</em></span></a>
+    <a href="#p-husky"><b>06</b><span><em>Husky AGV navigation</em></span></a>
+    <a href="#p-fruit"><b>07</b><span><em>Machine-vision fruit sorting robot</em></span></a>
   </nav>
 
   <main>
     <!-- 01 Hero -->
-    <section class="screen" id="top" aria-label="Introduction">
-      <div class="screen-body">
-        <div class="hero">
-          <div class="hero-copy">
-            <p class="eyebrow rise" style="--i:0"><span class="dot"></span>Robotics engineer · Erlangen, Germany</p>
-            <h1 class="rise" style="--i:1">Aravind<br>Suresh</h1>
-            <p class="lede rise" style="--i:2">
-              M.Sc. student in Autonomy Technologies at <strong>FAU Erlangen-Nürnberg</strong> and Gold Medal Mechatronics graduate.
-              I build ROS&nbsp;2 software for manipulators and mobile robots, and train robot policies in simulation.
+    <section class="hero" id="top" aria-label="Introduction" data-field data-scene="manipulator" style="--l:#fbfbfa;--d:#08090b">
+      <h1><span>Aravind</span> <span>Suresh</span></h1>
+      <div class="axes" aria-hidden="true"><span class="axis"><i>A1</i></span><span class="axis"><i>A2</i></span><span class="axis"><i>A3</i></span><span class="axis"><i>A4</i></span><span class="axis"><i>A5</i></span><span class="axis"><i>A6</i></span></div>
+      <div class="hero-low">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span>Robotics engineer · Erlangen, Germany</p>
+          <p class="lede">
+            M.Sc. student in Autonomy Technologies at <strong>FAU Erlangen-Nürnberg</strong> and Gold Medal Mechatronics graduate.
+              I build ROS 2 software for manipulators and mobile robots, and train robot policies in simulation.
               In November 2026 I competed in three robotics hackathons and won the <strong>Hugging Face track in Berlin</strong>.
-            </p>
-            <div class="links rise" style="--i:3">
-              <a class="btn primary" href="#work">View work</a>
-              <a class="btn" href="https://github.com/aravinds1610" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-              <a class="btn" href="https://www.linkedin.com/in/aravind-suresh-1610" target="_blank" rel="noopener">LinkedIn</a>
-            </div>
+          </p>
+          <div class="links">
+            <a class="btn primary" href="#work">View work</a>
+<a class="btn" href="https://github.com/aravinds1610" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 16 16"><use href="#i-github"></use></svg>GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/aravind-suresh-1610" rel="noopener" target="_blank">LinkedIn</a>
           </div>
-          <figure class="arm slide" style="--i:2" aria-hidden="true">
-            <svg viewBox="0 0 420 400" fill="none">
-              <!-- ground + conveyor + part -->
-              <line class="ground" x1="40" y1="372" x2="390" y2="372" stroke-width="1"/>
-              <rect class="part" x="262" y="318" width="120" height="8" rx="2" stroke-width="1"/>
-              <rect class="part" x="315" y="300" width="18" height="18" rx="1.5" stroke-width="1.2"/>
-              <!-- planned end-effector path -->
-              <path class="path" d="M324 236 C 324 270, 324 280, 324 294" stroke-width="1" stroke-dasharray="3 4"/>
-
-              <!-- A1 base -->
-              <rect class="outline solid" x="172" y="340" width="76" height="32" rx="4" stroke-width="1.2"/>
-              <line class="outline" x1="184" y1="352" x2="236" y2="352" stroke-width="1"/>
-              <text class="label" x="134" y="362">A1</text>
-
-              <!-- A2 shoulder -->
-              <g style="transform-origin:210px 330px; animation: q2 9s ease-in-out infinite;">
-                <!-- upper arm -->
-                <line class="outline" x1="210" y1="330" x2="150" y2="205" stroke-width="22" stroke-linecap="round"/>
-                <line class="fill"    x1="210" y1="330" x2="150" y2="205" stroke-width="20" stroke-linecap="round"/>
-
-                <!-- A3 elbow -->
-                <g style="transform-origin:150px 205px; animation: q3 9s ease-in-out infinite;">
-                  <!-- forearm -->
-                  <line class="outline" x1="150" y1="205" x2="296" y2="170" stroke-width="18" stroke-linecap="round"/>
-                  <line class="fill"    x1="150" y1="205" x2="296" y2="170" stroke-width="16" stroke-linecap="round"/>
-
-                  <!-- A4/A5/A6 wrist -->
-                  <g style="transform-origin:296px 170px; animation: q5 9s ease-in-out infinite;">
-                    <line class="outline" x1="296" y1="170" x2="324" y2="170" stroke-width="14" stroke-linecap="round"/>
-                    <line class="fill"    x1="296" y1="170" x2="324" y2="170" stroke-width="12" stroke-linecap="round"/>
-                    <line class="outline" x1="324" y1="170" x2="324" y2="204" stroke-width="14" stroke-linecap="round"/>
-                    <line class="fill"    x1="324" y1="170" x2="324" y2="204" stroke-width="12" stroke-linecap="round"/>
-
-                    <!-- tool flange + parallel gripper -->
-                    <rect class="outline solid" x="310" y="208" width="28" height="7" rx="1.5" stroke-width="1.2"/>
-                    <g style="animation: grip-l 9s ease-in-out infinite;">
-                      <rect class="outline solid" x="312" y="215" width="5" height="20" rx="1" stroke-width="1.2"/>
-                    </g>
-                    <g style="animation: grip 9s ease-in-out infinite;">
-                      <rect class="outline solid" x="331" y="215" width="5" height="20" rx="1" stroke-width="1.2"/>
-                    </g>
-
-                    <circle class="joint" cx="296" cy="170" r="8" stroke-width="1.2"/>
-                    <circle class="core"  cx="296" cy="170" r="2.5"/>
-                    <circle class="joint" cx="324" cy="170" r="7" stroke-width="1.2"/>
-                    <circle class="core"  cx="324" cy="170" r="2.2"/>
-                    <circle class="joint" cx="324" cy="200" r="6" stroke-width="1.2"/>
-                    <circle class="core"  cx="324" cy="200" r="2"/>
-                    <text class="label" x="282" y="150">A4</text>
-                    <text class="label" x="334" y="160">A5</text>
-                    <text class="label" x="344" y="204">A6</text>
-                  </g>
-
-                  <circle class="joint" cx="150" cy="205" r="10" stroke-width="1.2"/>
-                  <circle class="core"  cx="150" cy="205" r="3"/>
-                  <text class="label" x="112" y="200">A3</text>
-                </g>
-              </g>
-
-              <circle class="joint" cx="210" cy="330" r="12" stroke-width="1.2"/>
-              <circle class="core"  cx="210" cy="330" r="3.5"/>
-              <text class="label" x="230" y="326">A2</text>
-            </svg>
-            <figcaption class="caption mono">6-DOF manipulator · pick from conveyor</figcaption>
-          </figure>
         </div>
-      </div>
-      <div class="screen-foot ruled">
-        <div class="creds rise" style="--i:4">
+        <p class="caption" aria-hidden="true">6-DOF manipulator · pick from conveyor</p>
+        <div class="creds">
           <div><b>M.Sc. Autonomy Tech.</b><span>FAU Erlangen-Nürnberg</span></div>
-          <div><b>Gold Medal · Rank 1</b><span>B.Eng. Mechatronics</span></div>
-          <div><b>Hackathon winner</b><span>HF Desk Hero · Berlin 2026</span></div>
-          <div><b>ROS 2 · MoveIt 2 · SmolVLA</b><span>current stack</span></div>
+<div><b>Gold Medal · Rank 1</b><span>B.Eng. Mechatronics</span></div>
+<div><b>Hackathon winner</b><span>HF Desk Hero · Berlin 2026</span></div>
+<div><b>ROS 2 · MoveIt 2 · SmolVLA</b><span>current stack</span></div>
         </div>
-        <a class="next" href="#work"><span><b>01</b> / 05</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i><span class="to">Scroll to Work</span></a>
       </div>
     </section>
 
     <!-- 02 Work -->
-    <section class="screen" id="work" aria-labelledby="work-title">
-      <div class="screen-body">
-        <div class="work">
-          <div class="work-side">
-            <div class="head-row rise" style="--i:0">
-              <div>
-                <p class="label">02 / Work</p>
-                <h2 id="work-title">My work</h2>
-              </div>
-            </div>
-            <div class="tabs rise" style="--i:1" role="tablist" aria-label="Projects" aria-orientation="vertical">
-              <button class="tab" type="button" role="tab" id="tab-orchestra" aria-controls="p-orchestra" aria-selected="true">
-                <span class="n">01</span><span class="t">Orchestra: plug-and-produce robot arms</span><span class="k">Hackathon winner · Berlin · 2026</span>
-              </button>
-              <button class="tab" type="button" role="tab" id="tab-ultron" aria-controls="p-ultron" aria-selected="false" tabindex="-1">
-                <span class="n">02</span><span class="t">ULTRON: site safety patrol on a Unitree B2</span><span class="k">Hackathon · Aachen · 2026</span>
-              </button>
-              <button class="tab" type="button" role="tab" id="tab-sepazu" aria-controls="p-sepazu" aria-selected="false" tabindex="-1">
-                <span class="n">03</span><span class="t">Sepazu: guest-service robot for a spa</span><span class="k">Hackathon · Leukerbad · 2026</span>
-              </button>
-              <button class="tab" type="button" role="tab" id="tab-vla" aria-controls="p-vla" aria-selected="false" tabindex="-1">
-                <span class="n">04</span><span class="t">Surgical instrument handover, SmolVLA</span><span class="k">Personal project · 2026</span>
-              </button>
-              <button class="tab" type="button" role="tab" id="tab-ur5e" aria-controls="p-ur5e" aria-selected="false" tabindex="-1">
-                <span class="n">05</span><span class="t">AprilTag sorting with a UR5e</span><span class="k">Personal project · 2026</span>
-              </button>
-              <button class="tab" type="button" role="tab" id="tab-husky" aria-controls="p-husky" aria-selected="false" tabindex="-1">
-                <span class="n">06</span><span class="t">Husky AGV navigation</span><span class="k">FAU team project · since Apr 2026</span>
-              </button>
-              <button class="tab" type="button" role="tab" id="tab-fruit" aria-controls="p-fruit" aria-selected="false" tabindex="-1">
-                <span class="n">07</span><span class="t">Machine-vision fruit sorting robot</span><span class="k">B.Eng. project</span>
-              </button>
-            </div>
-            <div class="earlier rise" style="--i:2">
-              <p><b>Earlier:</b> autonomous garbage collector bot, intelligent light control, burglar alarm system.</p>
-              <a class="repo-link" href="https://github.com/aravinds1610?tab=repositories" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg>All repositories ↗</a>
-            </div>
-          </div>
-
-          <div class="slide" style="--i:1">
-            <article class="panel" role="tabpanel" id="p-orchestra" aria-labelledby="tab-orchestra">
-              <div class="panel-top">
-                <p class="meta"><span class="status"><span class="dot"></span>Winner · HF Desk Hero</span><span>HackLab #2 Berlin · Nov 2026</span><span>Team of 6</span></p>
-                <a class="gh" href="https://github.com/termvato/HFTeamA" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg>HFTeamA ↗</a>
-              </div>
-              <h3>Orchestra: plug-and-produce orchestration for teams of low-cost robot arms</h3>
-              <figure class="shot">
-                <img src="assets/orchestra-dashboard.jpg" width="1792" height="224" loading="lazy" alt="The Orchestra dashboard during a run: two arm nodes working, 2 of 12 objects sorted, 49 seconds left, and the predicted batch time with one to four arms">
-              </figure>
-              <p>
-                Build a skill once for one arm, plug in more arms, and Orchestra splits the work by reach and time and <strong>re-plans live</strong> when an arm joins, a grasp misses or an arm drops out.
-                I built the <strong>Orchestra dashboard</strong> (live arm views, plan-vs-actual Gantt, finish time with N arms), the <strong>Qwen3-VL perception layer</strong>,
-                ArUco calibration and tag-based box detection, the reach model that assigns objects to arms, and the real-arm integration with a 1.7× faster IK.
-              </p>
-              <div class="facts">
-                <div class="fact"><b>5 / 5</b><span>objects in 106 s, 2 real arms</span></div>
-                <div class="fact"><b>&lt; 1 s</b><span>for a new arm to join</span></div>
-                <div class="fact"><b>1.7×</b><span>faster IK</span></div>
-              </div>
-              <div class="panel-bottom">
-                <div class="pipeline">camera<i>→</i>tags · Qwen3-VL<i>→</i>reach model<i>→</i>HEFT / CP-SAT<i>→</i>executor + locks<i>→</i>SO-101 arms</div>
-                <div class="panel-row">
-                  <p class="stack"><span>Python</span><span>FastAPI</span><span>LeRobot</span><span>Qwen3-VL</span><span>OpenCV</span><span>OR-Tools</span></p>
-                  <div class="card-links">
-                    <a href="https://termvato.github.io/HFTeamA/deck/" target="_blank" rel="noopener">Pitch deck ↗</a>
-                    <a href="https://termvato.github.io/HFTeamA/video/" target="_blank" rel="noopener">Video ↗</a>
-                    <a href="https://termvato.github.io/HFTeamA/map.html" target="_blank" rel="noopener">System map ↗</a>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="panel" role="tabpanel" id="p-ultron" aria-labelledby="tab-ultron" hidden>
-              <div class="panel-top">
-                <p class="meta"><span>CTRL Hackathon, RWTH Aachen · Nov 2026</span><span>Team of 5</span></p>
-                <a class="gh" href="https://github.com/VivekSai07/site-safety-patrol-ULTRON" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg>ULTRON ↗</a>
-              </div>
-              <h3>ULTRON: a Unitree B2 that inspects construction-site ladders and fills in the safety checklists</h3>
-              <figure class="shot">
-                <img src="assets/ultron-dashboard.jpg" width="1792" height="224" loading="lazy" alt="The ULTRON dashboard in German: ladder 1 flagged with damage to the feet next to a site plan with two flagged ladders and the robot's route">
-              </figure>
-              <p>
-                The B2 walks the site, finds every ladder and the fire and first-aid equipment, and fills in the construction company's checklists with a photo as evidence for each point.
-                I built the <strong>dashboard site workers use</strong>: a live site plan with ladder, robot and history views, plain-language verdicts in German and English, alerts that stay open until acknowledged,
-                and <strong>2D goal poses sent to Nav2</strong>. I encoded nesseler's ladder form and five site checklists as data, export each ladder's report onto the <strong>original PDF form</strong>,
-                and enforce at the API that the robot only pre-screens: it never marks a ladder safe.
-              </p>
-              <div class="facts">
-                <div class="fact"><b>23</b><span>ladder-form items</span></div>
-                <div class="fact"><b>92</b><span>checklist rows, 23 for the robot</span></div>
-                <div class="fact"><b>DE / EN</b><span>260 strings each</span></div>
-              </div>
-              <div class="panel-bottom">
-                <div class="pipeline">B2 camera<i>→</i>detector + VLM<i>→</i>verdict rules<i>→</i>FastAPI + SSE<i>→</i>dashboard<i>→</i>PDF form</div>
-                <div class="panel-row">
-                  <p class="stack"><span>Python</span><span>FastAPI</span><span>Pydantic</span><span>ReportLab</span><span>ROS 2 / Nav2</span><span>MuJoCo</span><span>JavaScript</span></p>
-                </div>
-              </div>
-            </article>
-
-            <article class="panel" role="tabpanel" id="p-sepazu" aria-labelledby="tab-sepazu" hidden>
-              <div class="panel-top">
-                <p class="meta"><span>Leukerbad Robotics Hackathon, CH · Nov 2026</span><span>Team of 8</span></p>
-                <a class="gh" href="https://github.com/SamanGharagozlou/SafetyAI" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg>SafetyAI ↗</a>
-              </div>
-              <h3>Sepazu: a guest-service robot for a Swiss thermal spa on an AgiBot D1 quadruped</h3>
-              <figure class="shot">
-                <img src="assets/sepazu-d1.jpg" width="1792" height="224" loading="lazy" alt="The AgiBot D1 wheeled quadruped with a QR code on its back, next to a projected Welcome sign at the spa entrance">
-              </figure>
-              <p>
-                A wheeled quadruped deployed in a working thermal spa: guests scan a QR code, talk to it from their phone, get answers and are walked to where they want to go, while a <strong>Jetson Orin</strong> edge layer monitors the robot.
-                I gave it <strong>body language</strong>: a gesture library (nod, shake, tilt, bow, wiggle, greet…) on the SDK's attitude control, where each gesture is a chain of <strong>half-sine rate segments</strong>
-                that cancel on every axis, so the body always returns to its start pose. They stream through the <strong>ROS&nbsp;2 bridge</strong>. I also built the pitch deck and the technical documentation.
-              </p>
-              <div class="facts">
-                <div class="fact"><b>8 + greet</b><span>gestures and sequences</span></div>
-                <div class="fact"><b>0.45 rad/s</b><span>peak rate, under SDK limit</span></div>
-                <div class="fact"><b>50 Hz</b><span>rate streaming</span></div>
-              </div>
-              <div class="panel-bottom">
-                <div class="pipeline">gesture table<i>→</i>half-sine rates<i>→</i>net-zero check<i>→</i>/attitude_cmd<i>→</i>D1 bridge<i>→</i>attitudeControl</div>
-                <div class="panel-row">
-                  <p class="stack"><span>ROS 2 Humble</span><span>Python</span><span>AgiBot D1 SDK</span><span>Jetson Orin</span><span>Docker</span></p>
-                  <div class="card-links">
-                    <a href="https://youtu.be/R41dpTOY1Mg" target="_blank" rel="noopener">Demo video ↗</a>
-                    <a href="https://github.com/SamanGharagozlou/SafetyAI/blob/main/pitch_deck/sepazu_pitch.pdf" target="_blank" rel="noopener">Pitch deck ↗</a>
-                    <a href="https://github.com/SamanGharagozlou/SafetyAI/blob/main/ros2_ws/src/agibot_d1_bridge/agibot_d1_bridge/d1w_gestures.py" target="_blank" rel="noopener">Gesture library ↗</a>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="panel" role="tabpanel" id="p-vla" aria-labelledby="tab-vla" hidden>
-              <div class="panel-top">
-                <p class="meta"><span>2026</span><span>Personal project</span></p>
-                <a class="gh" href="https://github.com/aravinds1610/mujoco_cathlab_vla" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg>mujoco_cathlab_vla ↗</a>
-              </div>
-              <h3>Synthetic dataset generation and SmolVLA fine-tuning for surgical instrument handover on a dual-arm Franka FR3 system</h3>
-              <figure class="shot">
-                <img src="assets/vla-frames.jpg" width="896" height="224" loading="lazy" alt="Four simulated frames of two Franka arms above an operating table with surgical instruments and a tray, from near-target and drop-recovery start states">
-              </figure>
-              <p>
-                On a request such as <em>"hand me the trocar"</em>, a <strong>bimanual Franka FR3</strong> should pick the named instrument and place it on the tray.
-                I built the pipeline that generates simulated demonstrations, publishes <strong>LeRobot datasets</strong> and fine-tunes <strong>SmolVLA</strong> on a laptop GPU.
-                The final v2.5 model chose the correct arm every time but placed the instrument in only 2 of 48 trials: it learned <em>when</em> to close the gripper, not <em>where</em>.
-                It closes on the expert's timing a median 9 cm from the instrument, likely because its frozen vision encoder gets little from ~25 px instruments while joint angles alone predict the timing.
-              </p>
-              <div class="facts">
-                <div class="fact"><b>48 / 48</b><span>correct arm chosen</span></div>
-                <div class="fact"><b>2 / 48</b><span>instruments placed</span></div>
-                <div class="fact"><b>~9 cm</b><span>median miss at grasp</span></div>
-              </div>
-              <div class="panel-bottom">
-                <div class="pipeline">IK expert<i>→</i>Newton GPU worlds<i>→</i>LeRobot dataset<i>→</i>SmolVLA<i>→</i>held-out eval</div>
-                <div class="panel-row">
-                  <p class="stack"><span>MuJoCo</span><span>NVIDIA Newton</span><span>LeRobot</span><span>SmolVLA</span><span>PyTorch</span><span>Hugging Face</span></p>
-                  <div class="card-links">
-                    <a href="https://github.com/aravinds1610/mujoco_cathlab_vla/blob/main/docs/V2_RESULTS.md" target="_blank" rel="noopener">Results ↗</a>
-                    <a href="https://huggingface.co/datasets/aravindsuresh16/cathlab_fr3_instruments_v2_5" target="_blank" rel="noopener">Dataset v2.5 ↗</a>
-                    <a href="https://huggingface.co/datasets/aravindsuresh16/cathlab_fr3_instruments_v1" target="_blank" rel="noopener">Dataset v2 ↗</a>
-                    <a href="https://huggingface.co/aravindsuresh16/smolvla_cathlab_fr3_instruments_v2_5" target="_blank" rel="noopener">Model v2.5 ↗</a>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="panel" role="tabpanel" id="p-ur5e" aria-labelledby="tab-ur5e" hidden>
-              <div class="panel-top">
-                <p class="meta"><span class="status"><span class="dot"></span>In progress</span><span>2026</span><span>Personal project</span></p>
-                <a class="gh" href="https://github.com/aravinds1610/isaacsim_ros_ws" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg>isaacsim_ros_ws ↗</a>
-              </div>
-              <h3>Vision-guided AprilTag sorting with a UR5e in Isaac Sim</h3>
-              <p>
-                A simulated <strong>UR5e with a Robotiq 2F-85 gripper</strong> picks AprilTag-marked cubes off a conveyor over ROS 2 Jazzy, planned with <strong>MoveIt 2 and NVIDIA cuMotion</strong>.
-                OpenCV <code>solvePnP</code> gives each cube's pose, with depth corrected against the tag plane.
-                An orchestrator solves IK from the current pose and sends joint goals, which avoids elbow flips.
-                Fixed-position picks work; picking from the moving belt is next.
-              </p>
-              <div class="facts">
-                <div class="fact"><b>~0.3 mm</b><span>cube pose error</span></div>
-                <div class="fact"><b>~1 mm</b><span>fingertip error at grasp</span></div>
-                <div class="fact"><b>0.046 rad</b><span>worst joint tracking error</span></div>
-              </div>
-              <div class="panel-bottom">
-                <div class="pipeline">camera<i>→</i>AprilTag pose<i>→</i>/compute_ik<i>→</i>move_group + cuMotion<i>→</i>joint_trajectory_controller<i>→</i>Isaac Sim</div>
-                <p class="stack"><span>ROS 2 Jazzy</span><span>Isaac Sim 6</span><span>MoveIt 2</span><span>cuMotion</span><span>ros2_control</span><span>OpenCV</span><span>Docker</span><span>Python</span></p>
-              </div>
-            </article>
-
-            <article class="panel" role="tabpanel" id="p-husky" aria-labelledby="tab-husky" hidden>
-              <div class="panel-top">
-                <p class="meta"><span class="status"><span class="dot"></span>Ongoing</span><span>Since Apr 2026</span><span>FAU team project</span></p>
-                <span class="private">No public repo</span>
-              </div>
-              <h3>Autonomous navigation with a Husky AGV (ROS 2)</h3>
-              <p>
-                As part of the team, I set up and integrate the <strong>radar, lidar and RGB camera</strong> on a Clearpath Robotics Husky in a ROS 2 control pipeline.
-                I set up, tuned and validated the <strong>ROS 2 navigation stack</strong> and <strong>SLAM-based mapping</strong> through structured tests on the real robot.
-              </p>
-              <div class="panel-bottom">
-                <div class="pipeline">lidar · radar · RGB<i>→</i>SLAM map<i>→</i>navigation stack<i>→</i>/cmd_vel<i>→</i>Husky</div>
-                <p class="stack"><span>ROS 2</span><span>Navigation stack</span><span>SLAM</span><span>Point clouds</span><span>Sensor integration</span><span>Real hardware</span></p>
-              </div>
-            </article>
-
-            <article class="panel" role="tabpanel" id="p-fruit" aria-labelledby="tab-fruit" hidden>
-              <div class="panel-top">
-                <p class="meta"><span>B.Eng. project</span></p>
-                <a class="gh" href="https://github.com/aravinds1610/FruitSegreagtionRobotBasedOnMachineVision" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg>FruitSegregation… ↗</a>
-              </div>
-              <h3>Machine-vision 3-DOF robot for fruit defect identification and segregation</h3>
-              <p>
-                I designed and built a <strong>3-DOF manipulator with a gripper</strong> that sorts fruit. A depth camera feeds a CNN defect classifier that reaches <strong>96% accuracy</strong>, and its result drives each pick in real time.
-                Motion control is written in Embedded C, and the arm talks to Python through PyFirmata, so perception, decision and actuation run in one closed loop.
-              </p>
-              <div class="panel-bottom">
-                <div class="pipeline">depth camera<i>→</i>CNN classifier<i>→</i>Python decision<i>→</i>PyFirmata<i>→</i>Embedded C servo control</div>
-                <p class="stack"><span>Python</span><span>CNN</span><span>OpenCV</span><span>PyFirmata</span><span>Arduino</span><span>Embedded C</span></p>
-              </div>
-            </article>
-          </div>
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="intro" data-field style="--l:#fbfbfa;--d:#08090b">
+        <p class="label">02 / Work</p>
+        <h2 id="work-title">My work</h2>
+        <ol class="index">
+        <li><a href="#p-orchestra" style="--l:#fff8df;--d:#06231b"><span class="n">01</span><span class="t">Orchestra: plug-and-produce robot arms</span><span class="k">Hackathon winner · Berlin · 2026</span></a></li>
+        <li><a href="#p-ultron" style="--l:#fff0e6;--d:#2e1206"><span class="n">02</span><span class="t">ULTRON: site safety patrol on a Unitree B2</span><span class="k">Hackathon · Aachen · 2026</span></a></li>
+        <li><a href="#p-sepazu" style="--l:#e6f7f5;--d:#03262d"><span class="n">03</span><span class="t">Sepazu: guest-service robot for a spa</span><span class="k">Hackathon · Leukerbad · 2026</span></a></li>
+        <li><a href="#p-vla" style="--l:#ebf2ff;--d:#07183c"><span class="n">04</span><span class="t">Surgical instrument handover, SmolVLA</span><span class="k">Personal project · 2026</span></a></li>
+        <li><a href="#p-ur5e" style="--l:#f3f0ff;--d:#1c0f38"><span class="n">05</span><span class="t">AprilTag sorting with a UR5e</span><span class="k">Personal project · 2026</span></a></li>
+        <li><a href="#p-husky" style="--l:#f1f2ee;--d:#17181a"><span class="n">06</span><span class="t">Husky AGV navigation</span><span class="k">FAU team project · since Apr 2026</span></a></li>
+        <li><a href="#p-fruit" style="--l:#ffeeea;--d:#330a14"><span class="n">07</span><span class="t">Machine-vision fruit sorting robot</span><span class="k">B.Eng. project</span></a></li>
+        </ol>
+        <div class="earlier">
+          <p><b>Earlier:</b> autonomous garbage collector bot, intelligent light control, burglar alarm system.</p>
+<a class="repo-link" href="https://github.com/aravinds1610?tab=repositories" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 16 16"><use href="#i-github"></use></svg>All repositories ↗</a>
         </div>
       </div>
-      <div class="screen-foot">
-        <a class="next" href="#background"><span><b>02</b> / 05</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i><span class="to">Scroll to Background</span></a>
-      </div>
+
+      <article class="chapter right" id="p-orchestra" aria-labelledby="t-orchestra" data-field data-scene="orchestra" data-side="left" style="--l:#fff8df;--d:#06231b">
+        <div class="copy">
+        <div class="panel-top">
+          <p class="meta"><span class="status"><span class="dot"></span>Winner · HF Desk Hero</span><span>HackLab #2 Berlin · Nov 2026</span><span>Team of 6</span></p>
+          <a class="gh" href="https://github.com/termvato/HFTeamA" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg>HFTeamA ↗</a>
+        </div>
+        <h3 id="t-orchestra">Orchestra: plug-and-produce orchestration for teams of <span class="nb">low-cost</span> robot arms</h3>
+        <figure class="shot">
+          <img src="assets/orchestra-dashboard.jpg" width="1792" height="224" loading="lazy" alt="The Orchestra dashboard during a run: two arm nodes working, 2 of 12 objects sorted, 49 seconds left, and the predicted batch time with one to four arms">
+        </figure>
+        <p>
+          Build a skill once for one arm, plug in more arms, and Orchestra splits the work by reach and time and <strong>re-plans live</strong> when an arm joins, a grasp misses or an arm drops out.
+          I built the <strong>Orchestra dashboard</strong> (live arm views, plan-vs-actual Gantt, finish time with N arms), the <strong>Qwen3-VL perception layer</strong>,
+          ArUco calibration and tag-based box detection, the reach model that assigns objects to arms, and the real-arm integration with a 1.7× faster IK.
+        </p>
+        <div class="facts">
+          <div class="fact"><b>5 / 5</b><span>objects in 106 s, 2 real arms</span></div>
+          <div class="fact"><b>&lt; 1 s</b><span>for a new arm to join</span></div>
+          <div class="fact"><b>1.7×</b><span>faster IK</span></div>
+        </div>
+        <div class="panel-bottom">
+          <div class="pipeline"><span style="--n:0">camera</span><i>→</i><span style="--n:1">tags · Qwen3-VL</span><i>→</i><span style="--n:2">reach model</span><i>→</i><span style="--n:3">HEFT / CP-SAT</span><i>→</i><span style="--n:4">executor + locks</span><i>→</i><span style="--n:5">SO-101 arms</span></div>
+          <div class="panel-row">
+            <p class="stack"><span>Python</span><span>FastAPI</span><span>LeRobot</span><span>Qwen3-VL</span><span>OpenCV</span><span>OR-Tools</span></p>
+            <div class="card-links">
+              <a href="https://termvato.github.io/HFTeamA/deck/" target="_blank" rel="noopener">Pitch deck ↗</a>
+              <a href="https://termvato.github.io/HFTeamA/video/" target="_blank" rel="noopener">Video ↗</a>
+              <a href="https://termvato.github.io/HFTeamA/map.html" target="_blank" rel="noopener">System map ↗</a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </article>
+
+      <article class="chapter left" id="p-ultron" aria-labelledby="t-ultron" data-field data-scene="patrol" data-side="right" style="--l:#fff0e6;--d:#2e1206">
+        <div class="copy">
+        <div class="panel-top">
+          <p class="meta"><span>CTRL Hackathon, RWTH Aachen · Nov 2026</span><span>Team of 5</span></p>
+          <a class="gh" href="https://github.com/VivekSai07/site-safety-patrol-ULTRON" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg>ULTRON ↗</a>
+        </div>
+        <h3 id="t-ultron">ULTRON: a Unitree B2 that inspects <span class="nb">construction-site</span> ladders and fills in the safety checklists</h3>
+        <figure class="shot">
+          <img src="assets/ultron-dashboard.jpg" width="1792" height="224" loading="lazy" alt="The ULTRON dashboard in German: ladder 1 flagged with damage to the feet next to a site plan with two flagged ladders and the robot's route">
+        </figure>
+        <p>
+          The B2 walks the site, finds every ladder and the fire and first-aid equipment, and fills in the construction company's checklists with a photo as evidence for each point.
+          I built the <strong>dashboard site workers use</strong>: a live site plan with ladder, robot and history views, plain-language verdicts in German and English, alerts that stay open until acknowledged,
+          and <strong>2D goal poses sent to Nav2</strong>. I encoded nesseler's ladder form and five site checklists as data, export each ladder's report onto the <strong>original PDF form</strong>,
+          and enforce at the API that the robot only pre-screens: it never marks a ladder safe.
+        </p>
+        <div class="facts">
+          <div class="fact"><b>23</b><span>ladder-form items</span></div>
+          <div class="fact"><b>92</b><span>checklist rows, 23 for the robot</span></div>
+          <div class="fact"><b>DE / EN</b><span>260 strings each</span></div>
+        </div>
+        <div class="panel-bottom">
+          <div class="pipeline"><span style="--n:0">B2 camera</span><i>→</i><span style="--n:1">detector + VLM</span><i>→</i><span style="--n:2">verdict rules</span><i>→</i><span style="--n:3">FastAPI + SSE</span><i>→</i><span style="--n:4">dashboard</span><i>→</i><span style="--n:5">PDF form</span></div>
+          <div class="panel-row">
+            <p class="stack"><span>Python</span><span>FastAPI</span><span>Pydantic</span><span>ReportLab</span><span>ROS 2 / Nav2</span><span>MuJoCo</span><span>JavaScript</span></p>
+          </div>
+        </div>
+        </div>
+      </article>
+
+      <article class="chapter right" id="p-sepazu" aria-labelledby="t-sepazu" data-field data-scene="guest" data-side="left" style="--l:#e6f7f5;--d:#03262d">
+        <div class="copy">
+        <div class="panel-top">
+          <p class="meta"><span>Leukerbad Robotics Hackathon, CH · Nov 2026</span><span>Team of 8</span></p>
+          <a class="gh" href="https://github.com/SamanGharagozlou/SafetyAI" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg>SafetyAI ↗</a>
+        </div>
+        <h3 id="t-sepazu">Sepazu: a <span class="nb">guest-service</span> robot for a Swiss thermal spa on an AgiBot D1 quadruped</h3>
+        <figure class="shot">
+          <img src="assets/sepazu-d1.jpg" width="1792" height="224" loading="lazy" alt="The AgiBot D1 wheeled quadruped with a QR code on its back, next to a projected Welcome sign at the spa entrance">
+        </figure>
+        <p>
+          A wheeled quadruped deployed in a working thermal spa: guests scan a QR code, talk to it from their phone, get answers and are walked to where they want to go, while a <strong>Jetson Orin</strong> edge layer monitors the robot.
+          I gave it <strong>body language</strong>: a gesture library (nod, shake, tilt, bow, wiggle, greet…) on the SDK's attitude control, where each gesture is a chain of <strong>half-sine rate segments</strong>
+          that cancel on every axis, so the body always returns to its start pose. They stream through the <strong>ROS&nbsp;2 bridge</strong>. I also built the pitch deck and the technical documentation.
+        </p>
+        <div class="facts">
+          <div class="fact"><b>8 + greet</b><span>gestures and sequences</span></div>
+          <div class="fact"><b>0.45 rad/s</b><span>peak rate, under SDK limit</span></div>
+          <div class="fact"><b>50 Hz</b><span>rate streaming</span></div>
+        </div>
+        <div class="panel-bottom">
+          <div class="pipeline"><span style="--n:0">gesture table</span><i>→</i><span style="--n:1">half-sine rates</span><i>→</i><span style="--n:2">net-zero check</span><i>→</i><span style="--n:3">/attitude_cmd</span><i>→</i><span style="--n:4">D1 bridge</span><i>→</i><span style="--n:5">attitudeControl</span></div>
+          <div class="panel-row">
+            <p class="stack"><span>ROS 2 Humble</span><span>Python</span><span>AgiBot D1 SDK</span><span>Jetson Orin</span><span>Docker</span></p>
+            <div class="card-links">
+              <a href="https://youtu.be/R41dpTOY1Mg" target="_blank" rel="noopener">Demo video ↗</a>
+              <a href="https://github.com/SamanGharagozlou/SafetyAI/blob/main/pitch_deck/sepazu_pitch.pdf" target="_blank" rel="noopener">Pitch deck ↗</a>
+              <a href="https://github.com/SamanGharagozlou/SafetyAI/blob/main/ros2_ws/src/agibot_d1_bridge/agibot_d1_bridge/d1w_gestures.py" target="_blank" rel="noopener">Gesture library ↗</a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </article>
+
+      <article class="chapter left" id="p-vla" aria-labelledby="t-vla" data-field data-scene="handover" data-side="right" style="--l:#ebf2ff;--d:#07183c">
+        <div class="copy">
+        <div class="panel-top">
+          <p class="meta"><span>2026</span><span>Personal project</span></p>
+          <a class="gh" href="https://github.com/aravinds1610/mujoco_cathlab_vla" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg>mujoco_cathlab_vla ↗</a>
+        </div>
+        <h3 id="t-vla">Synthetic dataset generation and SmolVLA <span class="nb">fine-tuning</span> for surgical instrument handover on a <span class="nb">dual-arm</span> Franka FR3 system</h3>
+        <figure class="shot">
+          <img src="assets/vla-frames.jpg" width="896" height="224" loading="lazy" alt="Four simulated frames of two Franka arms above an operating table with surgical instruments and a tray, from near-target and drop-recovery start states">
+        </figure>
+        <p>
+          On a request such as <em>"hand me the trocar"</em>, a <strong>bimanual Franka FR3</strong> should pick the named instrument and place it on the tray.
+          I built the pipeline that generates simulated demonstrations, publishes <strong>LeRobot datasets</strong> and fine-tunes <strong>SmolVLA</strong> on a laptop GPU.
+          The final v2.5 model chose the correct arm every time but placed the instrument in only 2 of 48 trials: it learned <em>when</em> to close the gripper, not <em>where</em>.
+          It closes on the expert's timing a median 9 cm from the instrument, likely because its frozen vision encoder gets little from ~25 px instruments while joint angles alone predict the timing.
+        </p>
+        <div class="facts">
+          <div class="fact"><b>48 / 48</b><span>correct arm chosen</span></div>
+          <div class="fact"><b>2 / 48</b><span>instruments placed</span></div>
+          <div class="fact"><b>~9 cm</b><span>median miss at grasp</span></div>
+        </div>
+        <div class="panel-bottom">
+          <div class="pipeline"><span style="--n:0">IK expert</span><i>→</i><span style="--n:1">Newton GPU worlds</span><i>→</i><span style="--n:2">LeRobot dataset</span><i>→</i><span style="--n:3">SmolVLA</span><i>→</i><span style="--n:4">held-out eval</span></div>
+          <div class="panel-row">
+            <p class="stack"><span>MuJoCo</span><span>NVIDIA Newton</span><span>LeRobot</span><span>SmolVLA</span><span>PyTorch</span><span>Hugging Face</span></p>
+            <div class="card-links">
+              <a href="https://github.com/aravinds1610/mujoco_cathlab_vla/blob/main/docs/V2_RESULTS.md" target="_blank" rel="noopener">Results ↗</a>
+              <a href="https://huggingface.co/datasets/aravindsuresh16/cathlab_fr3_instruments_v2_5" target="_blank" rel="noopener">Dataset v2.5 ↗</a>
+              <a href="https://huggingface.co/datasets/aravindsuresh16/cathlab_fr3_instruments_v1" target="_blank" rel="noopener">Dataset v2 ↗</a>
+              <a href="https://huggingface.co/aravindsuresh16/smolvla_cathlab_fr3_instruments_v2_5" target="_blank" rel="noopener">Model v2.5 ↗</a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </article>
+
+      <article class="chapter right" id="p-ur5e" aria-labelledby="t-ur5e" data-field data-scene="sorting" data-side="left" style="--l:#f3f0ff;--d:#1c0f38">
+        <div class="copy">
+        <div class="panel-top">
+          <p class="meta"><span class="status"><span class="dot"></span>In progress</span><span>2026</span><span>Personal project</span></p>
+          <a class="gh" href="https://github.com/aravinds1610/isaacsim_ros_ws" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg>isaacsim_ros_ws ↗</a>
+        </div>
+        <h3 id="t-ur5e">Vision-guided AprilTag sorting with a UR5e in Isaac Sim</h3>
+        <p>
+          A simulated <strong>UR5e with a Robotiq 2F-85 gripper</strong> picks AprilTag-marked cubes off a conveyor over ROS 2 Jazzy, planned with <strong>MoveIt 2 and NVIDIA cuMotion</strong>.
+          OpenCV <code>solvePnP</code> gives each cube's pose, with depth corrected against the tag plane.
+          An orchestrator solves IK from the current pose and sends joint goals, which avoids elbow flips.
+          Fixed-position picks work; picking from the moving belt is next.
+        </p>
+        <div class="facts">
+          <div class="fact"><b>~0.3 mm</b><span>cube pose error</span></div>
+          <div class="fact"><b>~1 mm</b><span>fingertip error at grasp</span></div>
+          <div class="fact"><b>0.046 rad</b><span>worst joint tracking error</span></div>
+        </div>
+        <div class="panel-bottom">
+          <div class="pipeline"><span style="--n:0">camera</span><i>→</i><span style="--n:1">AprilTag pose</span><i>→</i><span style="--n:2">/compute_ik</span><i>→</i><span style="--n:3">move_group + cuMotion</span><i>→</i><span style="--n:4">joint_trajectory_controller</span><i>→</i><span style="--n:5">Isaac Sim</span></div>
+          <p class="stack"><span>ROS 2 Jazzy</span><span>Isaac Sim 6</span><span>MoveIt 2</span><span>cuMotion</span><span>ros2_control</span><span>OpenCV</span><span>Docker</span><span>Python</span></p>
+        </div>
+        </div>
+      </article>
+
+      <article class="chapter left" id="p-husky" aria-labelledby="t-husky" data-field data-scene="husky" data-side="right" style="--l:#f1f2ee;--d:#17181a">
+        <div class="copy">
+        <div class="panel-top">
+          <p class="meta"><span class="status"><span class="dot"></span>Ongoing</span><span>Since Apr 2026</span><span>FAU team project</span></p>
+          <a class="gh" href="https://github.com/aravinds1610/husky_isaac_terrain" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg>husky_isaac_terrain ↗</a>
+        </div>
+        <h3 id="t-husky">Autonomous navigation with a Husky AGV (ROS 2)</h3>
+        <p>
+          As part of the team, I set up and integrate the <strong>radar, lidar and RGB camera</strong> on a Clearpath Robotics Husky in a ROS 2 control pipeline.
+          I set up, tuned and validated the <strong>ROS 2 navigation stack</strong> and <strong>SLAM-based mapping</strong> through structured tests on the real robot.
+        </p>
+        <div class="panel-bottom">
+          <div class="pipeline"><span style="--n:0">lidar · radar · RGB</span><i>→</i><span style="--n:1">SLAM map</span><i>→</i><span style="--n:2">navigation stack</span><i>→</i><span style="--n:3">/cmd_vel</span><i>→</i><span style="--n:4">Husky</span></div>
+          <p class="stack"><span>ROS 2</span><span>Navigation stack</span><span>SLAM</span><span>Point clouds</span><span>Sensor integration</span><span>Real hardware</span></p>
+        </div>
+        </div>
+      </article>
+
+      <article class="chapter right" id="p-fruit" aria-labelledby="t-fruit" data-field data-scene="fruit" data-side="left" style="--l:#ffeeea;--d:#330a14">
+        <div class="copy">
+        <div class="panel-top">
+          <p class="meta"><span>B.Eng. project</span></p>
+          <a class="gh" href="https://github.com/aravinds1610/FruitSegreagtionRobotBasedOnMachineVision" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg>FruitSegregation… ↗</a>
+        </div>
+        <h3 id="t-fruit">Machine-vision <span class="nb">3-DOF</span> robot for fruit defect identification and segregation</h3>
+        <p>
+          I designed and built a <strong>3-DOF manipulator with a gripper</strong> that sorts fruit. A depth camera feeds a CNN defect classifier that reaches <strong>96% accuracy</strong>, and its result drives each pick in real time.
+          Motion control is written in Embedded C, and the arm talks to Python through PyFirmata, so perception, decision and actuation run in one closed loop.
+        </p>
+        <div class="panel-bottom">
+          <div class="pipeline"><span style="--n:0">depth camera</span><i>→</i><span style="--n:1">CNN classifier</span><i>→</i><span style="--n:2">Python decision</span><i>→</i><span style="--n:3">PyFirmata</span><i>→</i><span style="--n:4">Embedded C servo control</span></div>
+          <p class="stack"><span>Python</span><span>CNN</span><span>OpenCV</span><span>PyFirmata</span><span>Arduino</span><span>Embedded C</span></p>
+        </div>
+        </div>
+      </article>
     </section>
 
     <!-- 03 Background -->
-    <section class="screen" id="background" aria-labelledby="background-title">
-      <div class="screen-body">
-        <div class="head-row rise" style="--i:0">
-          <div>
-            <p class="label">03 / Background</p>
-            <h2 id="background-title">Experience &amp; education</h2>
-          </div>
-          <p>Production software delivery at Xebia and Vuram, now focused on robotics at FAU.</p>
+    <section class="sheet" id="background" aria-labelledby="background-title" data-field style="--l:#fbfbfa;--d:#08090b">
+      <div class="head">
+        <div>
+          <p class="label">03 / Background</p>
+          <h2 id="background-title">Experience &amp; education</h2>
         </div>
-        <div class="timeline">
-          <article class="stop now slide" style="--i:1">
-            <span class="pin" aria-hidden="true"></span>
-            <p class="when">Since 2025 · Education</p>
-            <h3>M.Sc. Autonomy Technologies</h3>
-            <p class="org">Friedrich-Alexander-Universität Erlangen-Nürnberg</p>
-            <p class="place">Erlangen, Germany</p>
-            <ul>
-              <li>Robotics, control, motion planning and perception</li>
-              <li>Robot dynamics and numerical optimisation</li>
-              <li>Team member on the FAU Husky AGV navigation project</li>
-              <li>Three robotics hackathons in Nov 2026: Leukerbad, Berlin (track winner), Aachen</li>
-            </ul>
-          </article>
-          <article class="stop slide" style="--i:2">
-            <span class="pin" aria-hidden="true"></span>
-            <p class="when">2023 to 2025 · Work</p>
-            <h3>Technical Consultant / Software Developer</h3>
-            <p class="org">Xebia Technologies</p>
-            <p class="place">Jaipur, India</p>
-            <ul>
-              <li>Led a team of 4 developers delivering production software with Agile</li>
-              <li>Automation and system-integration logic for Pharma and Insurance clients</li>
-              <li>Cut development and evaluation cycle time by 40% through fault diagnostics</li>
-              <li>Recognised as Key Team Player</li>
-            </ul>
-          </article>
-          <article class="stop slide" style="--i:3">
-            <span class="pin" aria-hidden="true"></span>
-            <p class="when">2021 to 2023 · Work</p>
-            <h3>Associate Technical Consultant / Intern</h3>
-            <p class="org">Vuram Technology Solutions</p>
-            <p class="place">Chennai, India</p>
-            <ul>
-              <li>Appian BPM proofs of concept, reporting and document management for Banking clients</li>
-              <li>Worked closely with stakeholders on accurate, consistent deliverables</li>
-            </ul>
-          </article>
-          <article class="stop slide" style="--i:4">
-            <span class="pin" aria-hidden="true"></span>
-            <p class="when">2018 to 2022 · Education</p>
-            <h3>B.Eng. Mechatronics Engineering</h3>
-            <p class="org">Rajalakshmi Engineering College, Anna University</p>
-            <p class="place">Chennai, India</p>
-            <ul>
-              <li>CGPA 9.28 / 10 (German grade 1.3)</li>
-              <li>Final-year project: the machine-vision fruit sorting robot</li>
-            </ul>
-            <span class="badge">Gold Medal · Rank 1</span>
-          </article>
-        </div>
+        <p>Production software delivery at Xebia and Vuram, now focused on robotics at FAU.</p>
       </div>
-      <div class="screen-foot">
-        <a class="next" href="#skills"><span><b>03</b> / 05</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i><span class="to">Scroll to Skills</span></a>
+      <div class="timeline">
+        <span class="path" aria-hidden="true"><i></i></span>
+        <article class="stop now">
+          <p class="when"><b>Since 2025</b> <span class="sep">·</span> <span>Education</span></p>
+          <div><h3>M.Sc. Autonomy Technologies</h3>
+<p class="org">Friedrich-Alexander-Universität Erlangen-Nürnberg</p>
+<p class="place">Erlangen, Germany</p>
+<ul>
+<li>Robotics, control, motion planning and perception</li>
+<li>Robot dynamics and numerical optimisation</li>
+<li>Team member on the FAU Husky AGV navigation project</li>
+<li>Three robotics hackathons in Nov 2026: Leukerbad, Berlin (track winner), Aachen</li>
+</ul></div>
+        </article>
+        <article class="stop">
+          <p class="when"><b>2023 to 2025</b> <span class="sep">·</span> <span>Work</span></p>
+          <div><h3>Technical Consultant / Software Developer</h3>
+<p class="org">Xebia Technologies</p>
+<p class="place">Jaipur, India</p>
+<ul>
+<li>Led a team of 4 developers delivering production software with Agile</li>
+<li>Automation and system-integration logic for Pharma and Insurance clients</li>
+<li>Cut development and evaluation cycle time by 40% through fault diagnostics</li>
+<li>Recognised as Key Team Player</li>
+</ul></div>
+        </article>
+        <article class="stop">
+          <p class="when"><b>2021 to 2023</b> <span class="sep">·</span> <span>Work</span></p>
+          <div><h3>Associate Technical Consultant / Intern</h3>
+<p class="org">Vuram Technology Solutions</p>
+<p class="place">Chennai, India</p>
+<ul>
+<li>Appian BPM proofs of concept, reporting and document management for Banking clients</li>
+<li>Worked closely with stakeholders on accurate, consistent deliverables</li>
+</ul></div>
+        </article>
+        <article class="stop">
+          <p class="when"><b>2018 to 2022</b> <span class="sep">·</span> <span>Education</span></p>
+          <div><h3>B.Eng. Mechatronics Engineering</h3>
+<p class="org">Rajalakshmi Engineering College, Anna University</p>
+<p class="place">Chennai, India</p>
+<ul>
+<li>CGPA 9.28 / 10 (German grade 1.3)</li>
+<li>Final-year project: the machine-vision fruit sorting robot</li>
+</ul>
+<span class="badge">Gold Medal · Rank 1</span></div>
+        </article>
       </div>
     </section>
 
     <!-- 04 Skills -->
-    <section class="screen" id="skills" aria-labelledby="skills-title">
-      <div class="screen-body">
-        <div class="head-row rise" style="--i:0">
-          <div>
-            <p class="label">04 / Skills</p>
-            <h2 id="skills-title">Skills &amp; tools</h2>
-          </div>
-          <p>Hands-on unless marked otherwise.</p>
+    <section class="sheet flush" id="skills" aria-labelledby="skills-title">
+      <div class="head">
+        <div>
+          <p class="label">04 / Skills</p>
+          <h2 id="skills-title">Skills &amp; tools</h2>
         </div>
-        <div class="skills">
-          <section class="skill rise" style="--i:1"><div class="skill-top"><h3>Robotics</h3><span>01</span></div>
-            <ul><li>ROS 2</li><li>MoveIt 2 + cuMotion</li><li>ros2_control</li><li>Navigation &amp; SLAM / Nav2</li><li>Multi-arm scheduling</li><li>Legged robots<em>B2, D1</em></li></ul></section>
-          <section class="skill rise" style="--i:2"><div class="skill-top"><h3>Perception</h3><span>02</span></div>
-            <ul><li>CNNs</li><li>OpenCV</li><li>AprilTag / ArUco pose estimation</li><li>Vision-language models<em>Qwen3-VL</em></li><li>Radar, lidar, RGB integration</li><li>PyTorch / TensorFlow<em>basic</em></li></ul></section>
-          <section class="skill rise" style="--i:3"><div class="skill-top"><h3>Robot learning</h3><span>03</span></div>
-            <ul><li>SmolVLA fine-tuning</li><li>Behaviour cloning</li><li>LeRobot datasets, SO-101 arms</li><li>Synthetic data generation</li><li>Hugging Face Hub</li></ul></section>
-          <section class="skill rise" style="--i:4"><div class="skill-top"><h3>Simulation</h3><span>04</span></div>
-            <ul><li>Isaac Sim</li><li>MuJoCo / NVIDIA Newton</li><li>Gazebo</li><li>RViz</li><li>CARLA<em>basic</em></li></ul></section>
-          <section class="skill rise" style="--i:5"><div class="skill-top"><h3>Programming</h3><span>05</span></div>
-            <ul><li>Python</li><li>JavaScript</li><li>Embedded C</li><li>C++<em>basic / coursework</em></li></ul></section>
-          <section class="skill rise" style="--i:6"><div class="skill-top"><h3>Tools</h3><span>06</span></div>
-            <ul><li>Docker</li><li>Git</li><li>Linux</li><li>FastAPI / REST APIs</li><li>Live dashboards<em>SSE</em></li></ul></section>
-          <section class="skill rise" style="--i:7"><div class="skill-top"><h3>Industrial</h3><span>07</span></div>
-            <ul><li>PLC / Siemens TIA Portal</li><li>CAN-Bus<em>theory</em></li></ul></section>
-          <section class="skill rise" style="--i:8"><div class="skill-top"><h3>Languages</h3><span>08</span></div>
-            <ul><li>English<em>C1</em></li><li>German<em>B1, improving</em></li><li>Tamil<em>native</em></li></ul></section>
-        </div>
+        <p>Hands-on unless marked otherwise.</p>
       </div>
-      <div class="screen-foot">
-        <a class="next" href="#contact"><span><b>04</b> / 05</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i><span class="to">Scroll to Contact</span></a>
+      <div class="skills">
+        <section class="skill" style="--l:#fff8df;--d:#0c3d30"><div class="skill-top"><h3>Robotics</h3><span>01</span></div>
+          <ul><li>ROS 2</li><li>MoveIt 2 + cuMotion</li><li>ros2_control</li><li>Navigation &amp; SLAM / Nav2</li><li>Multi-arm scheduling</li><li>Legged robots<em>B2, D1</em></li></ul></section>
+        <section class="skill" style="--l:#e6f7f5;--d:#064049"><div class="skill-top"><h3>Perception</h3><span>02</span></div>
+          <ul><li>CNNs</li><li>OpenCV</li><li>AprilTag / ArUco pose estimation</li><li>Vision-language models<em>Qwen3-VL</em></li><li>Radar, lidar, RGB integration</li><li>PyTorch / TensorFlow<em>basic</em></li></ul></section>
+        <section class="skill" style="--l:#ebf2ff;--d:#112c66"><div class="skill-top"><h3>Robot learning</h3><span>03</span></div>
+          <ul><li>SmolVLA fine-tuning</li><li>Behaviour cloning</li><li>LeRobot datasets, SO-101 arms</li><li>Synthetic data generation</li><li>Hugging Face Hub</li></ul></section>
+        <section class="skill" style="--l:#f3f0ff;--d:#2f1c5c"><div class="skill-top"><h3>Simulation</h3><span>04</span></div>
+          <ul><li>Isaac Sim</li><li>MuJoCo / NVIDIA Newton</li><li>Gazebo</li><li>RViz</li><li>CARLA<em>basic</em></li></ul></section>
+        <section class="skill" style="--l:#ffeeea;--d:#541322"><div class="skill-top"><h3>Programming</h3><span>05</span></div>
+          <ul><li>Python</li><li>JavaScript</li><li>Embedded C</li><li>C++<em>basic / coursework</em></li></ul></section>
+        <section class="skill" style="--l:#f1f2ee;--d:#2a2c30"><div class="skill-top"><h3>Tools</h3><span>06</span></div>
+          <ul><li>Docker</li><li>Git</li><li>Linux</li><li>FastAPI / REST APIs</li><li>Live dashboards<em>SSE</em></li></ul></section>
+        <section class="skill" style="--l:#fff0e6;--d:#53220c"><div class="skill-top"><h3>Industrial</h3><span>07</span></div>
+          <ul><li>PLC / Siemens TIA Portal</li><li>CAN-Bus<em>theory</em></li></ul></section>
+        <section class="skill" style="--l:#f0f0f0;--d:#1b1c20"><div class="skill-top"><h3>Languages</h3><span>08</span></div>
+          <ul><li>English<em>C1</em></li><li>German<em>B1, improving</em></li><li>Tamil<em>native</em></li></ul></section>
       </div>
     </section>
 
     <!-- 05 Contact -->
-    <section class="screen" id="contact" aria-labelledby="contact-title">
-      <div class="screen-body">
-        <div class="contact">
-          <p class="label rise" style="--i:0">05 / Contact</p>
-          <h2 id="contact-title" class="rise" style="--i:1">Let's talk<br>robots<span>.</span></h2>
-          <p class="rise" style="--i:2">I'm looking for robotics engineering, research and working-student roles in manipulation, navigation and perception. Email is the fastest way to reach me.</p>
-          <a class="email rise" style="--i:3" href="mailto:aravind162000@gmail.com">aravind162000@gmail.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-          <div class="links rise" style="--i:4">
-            <a class="btn" href="https://www.linkedin.com/in/aravind-suresh-1610" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="btn" href="https://github.com/aravinds1610" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-            <a class="btn" href="mailto:aravind162000@gmail.com?subject=CV%20request">Request CV</a>
-          </div>
-        </div>
+    <section class="contact" id="contact" aria-labelledby="contact-title" data-field data-scene="contact" data-side="right" style="--l:#fbfbfa;--d:#08090b">
+      <div class="copy">
+        <p class="label">05 / Contact</p>
+        <h2 id="contact-title">Let's talk<br/>robots<span>.</span></h2>
+        <p>I'm looking for robotics engineering, research and working-student roles in manipulation, navigation and perception. Email is the fastest way to reach me.</p>
+        <a class="email" href="mailto:aravind162000@gmail.com">aravind162000@gmail.com<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+        <div class="links">
+<a class="btn" href="https://www.linkedin.com/in/aravind-suresh-1610" rel="noopener" target="_blank">LinkedIn</a>
+<a class="btn" href="https://github.com/aravinds1610" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 16 16"><use href="#i-github"></use></svg>GitHub</a>
+<a class="btn" href="mailto:aravind162000@gmail.com?subject=CV%20request">Request CV</a>
+</div>
       </div>
-      <footer class="screen-foot ruled">
+      <footer>
         <span class="copyright">© 2026 Aravind Suresh · Erlangen, Germany</span>
-        <a class="next" href="#top"><span><b>05</b> / 05</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i><span class="to">Back to top</span></a>
+        <a href="#top">Back to top</a>
       </footer>
     </section>
   </main>
-
-  <script>
-    // Theme toggle: flip the effective theme and remember the choice
-    const root = document.documentElement;
-    const lightQuery = window.matchMedia('(prefers-color-scheme: light)');
-    const currentTheme = () => root.dataset.theme || (lightQuery.matches ? 'light' : 'dark');
-    const toggle = document.querySelector('.theme-toggle');
-    const syncLabel = () => toggle.setAttribute('aria-label', currentTheme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-    toggle.addEventListener('click', () => {
-      const next = currentTheme() === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next;
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      syncLabel();
-    });
-    lightQuery.addEventListener('change', syncLabel);
-    syncLabel();
-
-    // Screens: animate a section in when it arrives, and mark it in the page indicator and header nav
-    const screens = [...document.querySelectorAll('.screen')];
-    const marks = [...document.querySelectorAll('.pager a, .site-header nav a')];
-    const setCurrent = (id) => marks.forEach((a) => {
-      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
-      else a.removeAttribute('aria-current');
-    });
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('in');
-        if (e.intersectionRatio >= 0.5 || e.intersectionRect.height >= innerHeight * 0.5) setCurrent(e.target.id);
-      });
-    }, { threshold: [0.15, 0.5] });
-    screens.forEach((s) => io.observe(s));
-
-    // Work: project tabs (click, or arrow keys inside the list)
-    const tabs = [...document.querySelectorAll('.tab')];
-    const select = (tab, focus) => {
-      tabs.forEach((t) => {
-        const on = t === tab;
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-        const panel = document.getElementById(t.getAttribute('aria-controls'));
-        panel.hidden = !on;
-        if (on) { panel.classList.remove('in'); void panel.offsetWidth; panel.classList.add('in'); }
-      });
-      if (focus) tab.focus();
-    };
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => select(t, false));
-      t.addEventListener('keydown', (e) => {
-        const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-        if (e.key === 'Home') { e.preventDefault(); select(tabs[0], true); return; }
-        if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1], true); return; }
-        if (!step) return;
-        e.preventDefault();
-        select(tabs[(i + step + tabs.length) % tabs.length], true);
-      });
-    });
-  </script>
 </body>
 </html>
