@@ -2,12 +2,11 @@
 const root = document.documentElement;
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const lightQuery = matchMedia('(prefers-color-scheme: light)');
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 
 /* ── Theme ─────────────────────────────────────────── */
-const theme = () => root.dataset.theme || (lightQuery.matches ? 'light' : 'dark');
+const theme = () => root.dataset.theme || 'dark';
 const toggle = document.querySelector('.theme-toggle');
 const themed = [];
 const syncTheme = () => {
@@ -17,10 +16,9 @@ const syncTheme = () => {
 toggle.addEventListener('click', () => {
   const next = theme() === 'dark' ? 'light' : 'dark';
   root.dataset.theme = next;
-  try { localStorage.setItem('theme', next); } catch (e) {}
+  try { localStorage.setItem('site-theme', next); } catch (e) {}
   syncTheme();
 });
-lightQuery.addEventListener('change', syncTheme);
 
 /* ── Background: each section has a colour, the page flows between them ── */
 const fields = $$('[data-field]');

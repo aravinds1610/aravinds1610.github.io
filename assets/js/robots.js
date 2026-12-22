@@ -264,7 +264,7 @@ export function orchestra() {
 // ULTRON: a B2-class quadruped scanning a ladder
 export function patrol() {
   const g = new THREE.Group();
-  const dog = quadruped(g, { body: M.dark, trim: M.black, L: 1.7, W: 0.52, leg: 0.68, stand: 1.08 });
+  const dog = quadruped(g, { body: mat('#a3a9b1', 0.32, 0.35, 0.4), trim: mat('#41454c', 0.45, 0.2), L: 1.7, W: 0.52, leg: 0.68, stand: 1.08 });
   dog.body.parent.position.x = 0;
   const d = node(g, -0.95, 0, 0.1); d.add(dog.body);
   // A-frame ladder
@@ -278,8 +278,8 @@ export function patrol() {
   box(lad, M.dark, 0.84, 0.08, 0.26, 0, 2.77, 0, 0.03);
   // scan plane from the head camera to the ladder
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3));
-  const beam = new THREE.Mesh(geo, flat('#ffffff', 0.38)); g.add(beam); beam.frustumCulled = false;
-  const line = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.03, 0.03), flat('#ffffff', 0.95)); lad.add(line);
+  const beam = new THREE.Mesh(geo, flat('#ff6a29', 0.3)); g.add(beam); beam.frustumCulled = false;
+  const line = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.03, 0.03), flat('#ff6a29', 1)); lad.add(line);
   const p = V(0, 0, 0), arr = geo.attributes.position;
   const update = (t) => {
     const k = 0.5 - 0.5 * cos(t * 0.9), y = lerp(0.25, 2.5, k), step = clamp(sin(t * 0.45) * 3);
@@ -303,7 +303,7 @@ export function guest() {
   box(sign, M.white, 0.05, 0.62, 0.52, 0, 0.26, 0, 0.02);
   const qr = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.46), new THREE.MeshStandardMaterial({ map: code(), roughness: 0.6 }));
   qr.position.set(0.028, 0.28, 0); qr.rotation.y = PI / 2; sign.add(qr);
-  const rings = [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(new THREE.RingGeometry(0.985, 1, 128), flat('#ffffff', 0.6)); m.rotation.x = -PI / 2; m.position.y = 0.012; g.add(m); return m; });
+  const rings = [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(new THREE.RingGeometry(0.985, 1, 128), flat('#2fb5ac', 0.6)); m.rotation.x = -PI / 2; m.position.y = 0.012; g.add(m); return m; });
   const moves = [
     (u) => ({ pitch: -0.2 * sin(u * PI * 4) * sin(u * PI) }),                       // nod
     (u) => ({ yaw: 0.26 * sin(u * PI * 4) * sin(u * PI) }),                          // shake

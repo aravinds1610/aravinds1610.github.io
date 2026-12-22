@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="dark light" />
+  <meta name="color-scheme" content="dark" />
   <script>
-    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+    // Dark unless the visitor has chosen light here
+    document.documentElement.dataset.theme = 'dark';
+    try { if (localStorage.getItem('site-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
   </script>
   <title>Aravind Suresh · Robotics Engineer</title>
   <meta content="Aravind Suresh, robotics engineer and M.Sc. Autonomy Technologies student at FAU Erlangen-Nürnberg. ROS 2, manipulation, navigation, perception and robot learning on real and simulated robots; winner of the Hugging Face Desk Hero track at HackLab #2 Berlin." name="description"/>
@@ -51,7 +53,7 @@
 
   <main>
     <!-- 01 Hero -->
-    <section class="hero" id="top" aria-label="Introduction" data-field data-scene="manipulator" style="--l:#f4f4f2;--d:#0e0f11">
+    <section class="hero" id="top" aria-label="Introduction" data-field data-scene="manipulator" style="--l:#fbfbfa;--d:#08090b">
       <h1><span>Aravind</span> <span>Suresh</span></h1>
       <div class="axes" aria-hidden="true"><span class="axis"><i>A1</i></span><span class="axis"><i>A2</i></span><span class="axis"><i>A3</i></span><span class="axis"><i>A4</i></span><span class="axis"><i>A5</i></span><span class="axis"><i>A6</i></span></div>
       <div class="hero-low">
@@ -80,17 +82,17 @@
 
     <!-- 02 Work -->
     <section class="work" id="work" aria-labelledby="work-title">
-      <div class="intro" data-field style="--l:#f4f4f2;--d:#0e0f11">
+      <div class="intro" data-field style="--l:#fbfbfa;--d:#08090b">
         <p class="label">02 / Work</p>
         <h2 id="work-title">My work</h2>
         <ol class="index">
-        <li><a href="#p-orchestra" style="--l:#ffd43b;--d:#2c2203"><span class="n">01</span><span class="t">Orchestra: plug-and-produce robot arms</span><span class="k">Hackathon winner · Berlin · 2026</span></a></li>
-        <li><a href="#p-ultron" style="--l:#ff9a5a;--d:#321607"><span class="n">02</span><span class="t">ULTRON: site safety patrol on a Unitree B2</span><span class="k">Hackathon · Aachen · 2026</span></a></li>
-        <li><a href="#p-sepazu" style="--l:#86dcd6;--d:#06282b"><span class="n">03</span><span class="t">Sepazu: guest-service robot for a spa</span><span class="k">Hackathon · Leukerbad · 2026</span></a></li>
-        <li><a href="#p-vla" style="--l:#b3cdff;--d:#0b1a3a"><span class="n">04</span><span class="t">Surgical instrument handover, SmolVLA</span><span class="k">Personal project · 2026</span></a></li>
-        <li><a href="#p-ur5e" style="--l:#dcd6ff;--d:#1b1637"><span class="n">05</span><span class="t">AprilTag sorting with a UR5e</span><span class="k">Personal project · 2026</span></a></li>
-        <li><a href="#p-husky" style="--l:#d3d5cd;--d:#191b18"><span class="n">06</span><span class="t">Husky AGV navigation</span><span class="k">FAU team project · since Apr 2026</span></a></li>
-        <li><a href="#p-fruit" style="--l:#ffb9a8;--d:#36120e"><span class="n">07</span><span class="t">Machine-vision fruit sorting robot</span><span class="k">B.Eng. project</span></a></li>
+        <li><a href="#p-orchestra" style="--l:#fff8df;--d:#06231b"><span class="n">01</span><span class="t">Orchestra: plug-and-produce robot arms</span><span class="k">Hackathon winner · Berlin · 2026</span></a></li>
+        <li><a href="#p-ultron" style="--l:#fff0e6;--d:#2e1206"><span class="n">02</span><span class="t">ULTRON: site safety patrol on a Unitree B2</span><span class="k">Hackathon · Aachen · 2026</span></a></li>
+        <li><a href="#p-sepazu" style="--l:#e6f7f5;--d:#03262d"><span class="n">03</span><span class="t">Sepazu: guest-service robot for a spa</span><span class="k">Hackathon · Leukerbad · 2026</span></a></li>
+        <li><a href="#p-vla" style="--l:#ebf2ff;--d:#07183c"><span class="n">04</span><span class="t">Surgical instrument handover, SmolVLA</span><span class="k">Personal project · 2026</span></a></li>
+        <li><a href="#p-ur5e" style="--l:#f3f0ff;--d:#1c0f38"><span class="n">05</span><span class="t">AprilTag sorting with a UR5e</span><span class="k">Personal project · 2026</span></a></li>
+        <li><a href="#p-husky" style="--l:#f1f2ee;--d:#17181a"><span class="n">06</span><span class="t">Husky AGV navigation</span><span class="k">FAU team project · since Apr 2026</span></a></li>
+        <li><a href="#p-fruit" style="--l:#ffeeea;--d:#330a14"><span class="n">07</span><span class="t">Machine-vision fruit sorting robot</span><span class="k">B.Eng. project</span></a></li>
         </ol>
         <div class="earlier">
           <p><b>Earlier:</b> autonomous garbage collector bot, intelligent light control, burglar alarm system.</p>
@@ -98,7 +100,7 @@
         </div>
       </div>
 
-      <article class="chapter right" id="p-orchestra" aria-labelledby="t-orchestra" data-field data-scene="orchestra" data-side="left" style="--l:#ffd43b;--d:#2c2203">
+      <article class="chapter right" id="p-orchestra" aria-labelledby="t-orchestra" data-field data-scene="orchestra" data-side="left" style="--l:#fff8df;--d:#06231b">
         <div class="copy">
         <div class="panel-top">
           <p class="meta"><span class="status"><span class="dot"></span>Winner · HF Desk Hero</span><span>HackLab #2 Berlin · Nov 2026</span><span>Team of 6</span></p>
@@ -132,7 +134,7 @@
         </div>
       </article>
 
-      <article class="chapter left" id="p-ultron" aria-labelledby="t-ultron" data-field data-scene="patrol" data-side="right" style="--l:#ff9a5a;--d:#321607">
+      <article class="chapter left" id="p-ultron" aria-labelledby="t-ultron" data-field data-scene="patrol" data-side="right" style="--l:#fff0e6;--d:#2e1206">
         <div class="copy">
         <div class="panel-top">
           <p class="meta"><span>CTRL Hackathon, RWTH Aachen · Nov 2026</span><span>Team of 5</span></p>
@@ -162,7 +164,7 @@
         </div>
       </article>
 
-      <article class="chapter right" id="p-sepazu" aria-labelledby="t-sepazu" data-field data-scene="guest" data-side="left" style="--l:#86dcd6;--d:#06282b">
+      <article class="chapter right" id="p-sepazu" aria-labelledby="t-sepazu" data-field data-scene="guest" data-side="left" style="--l:#e6f7f5;--d:#03262d">
         <div class="copy">
         <div class="panel-top">
           <p class="meta"><span>Leukerbad Robotics Hackathon, CH · Nov 2026</span><span>Team of 8</span></p>
@@ -196,7 +198,7 @@
         </div>
       </article>
 
-      <article class="chapter left" id="p-vla" aria-labelledby="t-vla" data-field data-scene="handover" data-side="right" style="--l:#b3cdff;--d:#0b1a3a">
+      <article class="chapter left" id="p-vla" aria-labelledby="t-vla" data-field data-scene="handover" data-side="right" style="--l:#ebf2ff;--d:#07183c">
         <div class="copy">
         <div class="panel-top">
           <p class="meta"><span>2026</span><span>Personal project</span></p>
@@ -232,7 +234,7 @@
         </div>
       </article>
 
-      <article class="chapter right" id="p-ur5e" aria-labelledby="t-ur5e" data-field data-scene="sorting" data-side="left" style="--l:#dcd6ff;--d:#1b1637">
+      <article class="chapter right" id="p-ur5e" aria-labelledby="t-ur5e" data-field data-scene="sorting" data-side="left" style="--l:#f3f0ff;--d:#1c0f38">
         <div class="copy">
         <div class="panel-top">
           <p class="meta"><span class="status"><span class="dot"></span>In progress</span><span>2026</span><span>Personal project</span></p>
@@ -257,7 +259,7 @@
         </div>
       </article>
 
-      <article class="chapter left" id="p-husky" aria-labelledby="t-husky" data-field data-scene="husky" data-side="right" style="--l:#d3d5cd;--d:#191b18">
+      <article class="chapter left" id="p-husky" aria-labelledby="t-husky" data-field data-scene="husky" data-side="right" style="--l:#f1f2ee;--d:#17181a">
         <div class="copy">
         <div class="panel-top">
           <p class="meta"><span class="status"><span class="dot"></span>Ongoing</span><span>Since Apr 2026</span><span>FAU team project</span></p>
@@ -275,7 +277,7 @@
         </div>
       </article>
 
-      <article class="chapter right" id="p-fruit" aria-labelledby="t-fruit" data-field data-scene="fruit" data-side="left" style="--l:#ffb9a8;--d:#36120e">
+      <article class="chapter right" id="p-fruit" aria-labelledby="t-fruit" data-field data-scene="fruit" data-side="left" style="--l:#ffeeea;--d:#330a14">
         <div class="copy">
         <div class="panel-top">
           <p class="meta"><span>B.Eng. project</span></p>
@@ -295,7 +297,7 @@
     </section>
 
     <!-- 03 Background -->
-    <section class="sheet" id="background" aria-labelledby="background-title" data-field style="--l:#f4f4f2;--d:#0e0f11">
+    <section class="sheet" id="background" aria-labelledby="background-title" data-field style="--l:#fbfbfa;--d:#08090b">
       <div class="head">
         <div>
           <p class="label">03 / Background</p>
@@ -363,27 +365,27 @@
         <p>Hands-on unless marked otherwise.</p>
       </div>
       <div class="skills">
-        <section class="skill" style="--l:#ffd43b;--d:#5a4600"><div class="skill-top"><h3>Robotics</h3><span>01</span></div>
+        <section class="skill" style="--l:#fff8df;--d:#0c3d30"><div class="skill-top"><h3>Robotics</h3><span>01</span></div>
           <ul><li>ROS 2</li><li>MoveIt 2 + cuMotion</li><li>ros2_control</li><li>Navigation &amp; SLAM / Nav2</li><li>Multi-arm scheduling</li><li>Legged robots<em>B2, D1</em></li></ul></section>
-        <section class="skill" style="--l:#86dcd6;--d:#0c4a4e"><div class="skill-top"><h3>Perception</h3><span>02</span></div>
+        <section class="skill" style="--l:#e6f7f5;--d:#064049"><div class="skill-top"><h3>Perception</h3><span>02</span></div>
           <ul><li>CNNs</li><li>OpenCV</li><li>AprilTag / ArUco pose estimation</li><li>Vision-language models<em>Qwen3-VL</em></li><li>Radar, lidar, RGB integration</li><li>PyTorch / TensorFlow<em>basic</em></li></ul></section>
-        <section class="skill" style="--l:#b3cdff;--d:#1c3a7d"><div class="skill-top"><h3>Robot learning</h3><span>03</span></div>
+        <section class="skill" style="--l:#ebf2ff;--d:#112c66"><div class="skill-top"><h3>Robot learning</h3><span>03</span></div>
           <ul><li>SmolVLA fine-tuning</li><li>Behaviour cloning</li><li>LeRobot datasets, SO-101 arms</li><li>Synthetic data generation</li><li>Hugging Face Hub</li></ul></section>
-        <section class="skill" style="--l:#dcd6ff;--d:#3a3173"><div class="skill-top"><h3>Simulation</h3><span>04</span></div>
+        <section class="skill" style="--l:#f3f0ff;--d:#2f1c5c"><div class="skill-top"><h3>Simulation</h3><span>04</span></div>
           <ul><li>Isaac Sim</li><li>MuJoCo / NVIDIA Newton</li><li>Gazebo</li><li>RViz</li><li>CARLA<em>basic</em></li></ul></section>
-        <section class="skill" style="--l:#ffb9a8;--d:#6b271e"><div class="skill-top"><h3>Programming</h3><span>05</span></div>
+        <section class="skill" style="--l:#ffeeea;--d:#541322"><div class="skill-top"><h3>Programming</h3><span>05</span></div>
           <ul><li>Python</li><li>JavaScript</li><li>Embedded C</li><li>C++<em>basic / coursework</em></li></ul></section>
-        <section class="skill" style="--l:#d3d5cd;--d:#3a3d38"><div class="skill-top"><h3>Tools</h3><span>06</span></div>
+        <section class="skill" style="--l:#f1f2ee;--d:#2a2c30"><div class="skill-top"><h3>Tools</h3><span>06</span></div>
           <ul><li>Docker</li><li>Git</li><li>Linux</li><li>FastAPI / REST APIs</li><li>Live dashboards<em>SSE</em></li></ul></section>
-        <section class="skill" style="--l:#ff9a5a;--d:#6e2f0c"><div class="skill-top"><h3>Industrial</h3><span>07</span></div>
+        <section class="skill" style="--l:#fff0e6;--d:#53220c"><div class="skill-top"><h3>Industrial</h3><span>07</span></div>
           <ul><li>PLC / Siemens TIA Portal</li><li>CAN-Bus<em>theory</em></li></ul></section>
-        <section class="skill" style="--l:#ececea;--d:#2a2b2e"><div class="skill-top"><h3>Languages</h3><span>08</span></div>
+        <section class="skill" style="--l:#f0f0f0;--d:#1b1c20"><div class="skill-top"><h3>Languages</h3><span>08</span></div>
           <ul><li>English<em>C1</em></li><li>German<em>B1, improving</em></li><li>Tamil<em>native</em></li></ul></section>
       </div>
     </section>
 
     <!-- 05 Contact -->
-    <section class="contact" id="contact" aria-labelledby="contact-title" data-field data-scene="contact" data-side="right" style="--l:#f4f4f2;--d:#0e0f11">
+    <section class="contact" id="contact" aria-labelledby="contact-title" data-field data-scene="contact" data-side="right" style="--l:#fbfbfa;--d:#08090b">
       <div class="copy">
         <p class="label">05 / Contact</p>
         <h2 id="contact-title">Let's talk<br/>robots<span>.</span></h2>

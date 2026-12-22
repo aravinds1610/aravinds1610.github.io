@@ -3,12 +3,12 @@
 @font-face { font-family: 'Funnel Sans'; src: url('../fonts/funnel-sans-latin-ext-wght-normal.woff2') format('woff2'); font-weight: 300 800; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB; }
 
 :root {
-  color-scheme: light dark;
-  --bg: light-dark(#f4f4f2, #0e0f11);
+  color-scheme: dark;
+  --bg: light-dark(#fbfbfa, #08090b);
   --ink: light-dark(#121316, #f4f4f2);
   --soft: light-dark(rgb(18 19 22 / 0.78), rgb(244 244 242 / 0.76));
   --line: light-dark(rgb(18 19 22 / 0.18), rgb(244 244 242 / 0.2));
-  --veil: light-dark(rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.09));
+  --veil: light-dark(rgb(18 19 22 / 0.055), rgb(255 255 255 / 0.09));
   --glass: light-dark(rgb(255 255 255 / 0.62), rgb(32 33 37 / 0.62));
   --accent: light-dark(#d23f00, #ff6a29);
   --display: 'Funnel Display', 'Funnel Sans', system-ui, sans-serif;
@@ -56,10 +56,6 @@ h2 { font-size: clamp(3.2rem, 9vw, 9rem); line-height: 0.92; letter-spacing: -0.
 .icon-moon { display: none; }
 :root[data-theme='light'] .icon-sun { display: none; }
 :root[data-theme='light'] .icon-moon { display: block; }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark']) .icon-sun { display: none; }
-  :root:not([data-theme='dark']) .icon-moon { display: block; }
-}
 
 .dock { bottom: max(16px, env(safe-area-inset-bottom, 0px)); visibility: hidden; opacity: 0; transform: translateY(80px) scale(0.9); transition: transform 0.7s var(--fluid), opacity 0.3s, visibility 0s 0.4s; }
 .dock.on { visibility: visible; opacity: 1; transform: none; transition: transform 0.7s var(--fluid), opacity 0.3s; }
@@ -149,7 +145,7 @@ code { font: 0.92em ui-monospace, 'SF Mono', Menlo, monospace; }
 .pipeline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; font-size: 15px; font-weight: 500; }
 .pipeline span { padding: 7px 14px; border-radius: 99px; background: var(--veil); overflow-wrap: anywhere; animation: pulse 5s calc(var(--n) * 0.42s) infinite both; }
 .pipeline i { font-style: normal; }
-@keyframes pulse { 0%, 24%, 100% { background: var(--veil); } 7%, 14% { background: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.32)); } }
+@keyframes pulse { 0%, 24%, 100% { background: var(--veil); } 7%, 14% { background: light-dark(rgb(18 19 22 / 0.17), rgb(255 255 255 / 0.32)); } }
 .stack { font-size: 15px; color: var(--soft); }
 .stack span:not(:last-child)::after { content: ' · '; }
 
