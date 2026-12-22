@@ -123,13 +123,22 @@ async function robots() {
 
   const title = document.querySelector('h1'), creds = document.querySelector('.creds');
   const tags = $$('.axis'), p = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-  let W = 0, H = 0, wasDrawn = false;
-  const size = () => { W = canvas.clientWidth; H = canvas.clientHeight; gl.setPixelRatio(Math.min(devicePixelRatio, 2)); gl.setSize(W, H, false); cam.aspect = W / H; };
-  size(); addEventListener('resize', () => { size(); request(); });
+  let W = 0, H = 0, wasDrawn = false, ratio = Math.min(devicePixelRatio, 2), last = 0, slow = 0, count = 0;
+  const compact = matchMedia('(max-width: 899px), (max-width: 1100px) and (orientation: portrait)');
+  const size = () => { W = canvas.clientWidth; H = canvas.clientHeight; gl.setPixelRatio(ratio); gl.setSize(W, H, false); cam.aspect = W / H; };
+  size(); // mobile browsers fire resize when the address bar slides; only react to a real change
+  addEventListener('resize', () => { if (canvas.clientWidth !== W || canvas.clientHeight !== H) size(); request(); });
+  // on a slow device, trade sharpness for smooth motion
+  const pace = (t) => {
+    const dt = t - last; last = t;
+    if (dt > 0.25 || ratio <= 1) return;
+    slow += dt;
+    if (++count === 45) { if (slow / count > 0.036) { ratio = Math.max(1, ratio - 0.5); size(); } slow = count = 0; }
+  };
 
   // where the robot stands on screen, in px: centre and box to fit
   const place = (a) => {
-    const narrow = W < 900;
+    const narrow = compact.matches;
     if (a.name === 'manipulator' && narrow) return { x: W * 0.52, y: H * 0.56, w: W * 1.02, h: H * 0.48 };
     if (a.name === 'manipulator') { // between the name and the credentials, elbow in the gap between the two words
       const top = title.offsetTop + title.offsetHeight * 0.8, h = creds.offsetTop + creds.offsetParent.offsetTop - top;
@@ -141,6 +150,7 @@ async function robots() {
 
   root.classList.add('gl');
   return (t) => {
+    pace(t);
     look.x += (want.x - look.x) * 0.07; look.y += (want.y - look.y) * 0.07;
     let drawn = false, hero = false;
     acts.forEach((a) => {
