@@ -128,7 +128,6 @@ h1 { display: flex; justify-content: space-between; font-size: 12.6vw; line-heig
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 16px; color: var(--soft); }
 .status { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 13px; border-radius: 99px; background: var(--ink); color: var(--bg); font-weight: 500; font-size: 15px; }
 .status .dot { width: 7px; height: 7px; }
-.private { font-size: 15px; color: var(--soft); }
 .chapter h3 { font-size: clamp(2rem, 3.5vw, 3.5rem); line-height: 1.04; letter-spacing: -0.045em; }
 .copy > p { font-size: 18px; color: var(--soft); }
 .copy > p strong, .copy > p em { color: var(--ink); }
