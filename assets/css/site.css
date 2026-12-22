@@ -31,10 +31,19 @@ h2 { font-size: clamp(3.2rem, 9vw, 9rem); line-height: 0.92; letter-spacing: -0.
 .label { color: var(--soft); font-size: 17px; }
 
 /* Layers: colour, then the headline, then the robots, then the text */
-.backdrop, .stage { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.backdrop { position: fixed; inset: 0; pointer-events: none; }
 .backdrop { z-index: -1; background: var(--bg); }
-.stage { z-index: 1; height: 100lvh; }
-.hero-low, .intro, .copy, .axes, .contact footer { position: relative; z-index: 2; }
+.hero-low, .intro, .copy, .contact footer { position: relative; z-index: 2; }
+
+/* Each robot is drawn into a canvas inside its own section, so the browser scrolls it with the page */
+.view { z-index: 1; pointer-events: none; }
+.no-gl .view { display: none; }
+.hero, .contact { position: relative; }
+.hero > .view, .axes { position: absolute; inset: 0 0 0 30%; width: 70%; height: 100%; }
+.contact > .view { position: absolute; top: 0; right: 0; width: 60%; height: 100%; }
+.chapter > .view { position: sticky; top: 0; align-self: start; width: calc(60% + var(--gutter)); height: 100vh; margin-inline: calc(-1 * var(--gutter)); }
+.chapter > * { grid-area: 1 / 1; }
+.chapter.left > .view { justify-self: end; }
 
 /* ── Floating header and project dock ──────────────── */
 .site-header, .dock {
@@ -103,9 +112,9 @@ h1 { display: flex; justify-content: space-between; font-size: 12.6vw; line-heig
 .creds div { display: grid; }
 .creds b { font-family: var(--display); font-size: 19px; letter-spacing: -0.015em; }
 .creds span { font-size: 15px; color: var(--soft); }
-.axes { display: none; }
+.axes { display: none; z-index: 1; pointer-events: none; }
 .gl .axes { display: block; }
-.axis { position: fixed; top: 0; left: 0; pointer-events: none; }
+.axis { position: absolute; top: 0; left: 0; pointer-events: none; }
 .axis i { position: absolute; left: 26px; top: -30px; font-style: normal; font-size: 13px; font-weight: 600; line-height: 1; padding: 5px 8px; border-radius: 99px; background: var(--glass); }
 .axis::before { content: ''; position: absolute; left: 0; bottom: 0; width: 30px; height: 1.5px; background: var(--ink); transform-origin: 0 50%; rotate: -34deg; }
 
@@ -121,8 +130,8 @@ h1 { display: flex; justify-content: space-between; font-size: 12.6vw; line-heig
 .earlier { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; border-top: 1px solid var(--line); padding-top: 26px; color: var(--soft); }
 .earlier b { color: var(--ink); }
 
-.chapter { position: relative; min-height: 145vh; padding: 0 var(--gutter); display: grid; align-items: center; }
-.chapter .copy { width: min(46%, 640px); padding: 120px 0; display: grid; gap: 26px; }
+.chapter { position: relative; min-height: 115vh; padding: 0 var(--gutter); display: grid; align-items: center; }
+.chapter .copy { width: min(46%, 640px); padding: 104px 0; display: grid; gap: 24px; }
 .chapter.right .copy { justify-self: end; }
 .panel-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 16px; color: var(--soft); }
@@ -199,37 +208,52 @@ code { font: 0.92em ui-monospace, 'SF Mono', Menlo, monospace; }
 .no-gl .chapter { min-height: 0; }
 .no-gl .chapter .copy { width: min(100%, 860px); justify-self: center; }
 
-/* ── Small screens: the robot holds the top, the words slide over it as a sheet ── */
-/* also tablets held upright; site.js uses the same query */
-@media (max-width: 899px), (max-width: 1100px) and (orientation: portrait) {
-  h2, .sheet h2 { font-size: clamp(3.1rem, 14vw, 6rem); }
-  .hero, .contact { padding-inline: 0; }
-  .hero { padding-top: 78px; min-height: 0; }
+/* ── Compact: phones and upright tablets. site.js uses the same query.
+      Robots sit in the page flow, projects become one swipeable deck ── */
+.more { display: none; }
+@media (max-width: 899px), (max-width: 1100px) and (orientation: portrait), (max-height: 480px) {
+  html { overflow-anchor: none; } /* opening a card must not move the page */
+  h2, .sheet h2 { font-size: clamp(2.9rem, 12.5vw, 6rem); }
+  .hero > .view, .chapter > .view, .contact > .view { position: static; display: block; margin: 0; width: 100%; height: max(40svh, 270px); }
+  .chapter > .view { height: max(31svh, 235px); }
+  .hero, .contact { padding-inline: 0; min-height: 0; }
+  .hero { padding-top: 80px; }
   h1 { margin-inline: -0.05em 0; flex-direction: column; padding-inline: var(--gutter); font-size: min(25vw, 19svh); line-height: 0.84; }
-  .hero-low { grid-template-columns: 1fr; margin-top: 0; padding-top: calc(86svh - 78px - min(42vw, 32svh)); }
-  .hero-copy, .creds { background: var(--bg); padding: 30px var(--gutter); }
-  .hero-copy { border-radius: 36px 36px 0 0; }
-  .creds { margin: 0; padding-top: 0; border: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; }
+  .hero-low { grid-template-columns: 1fr; margin: 12px 0 0; padding-inline: var(--gutter); }
+  .creds { margin-top: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; }
   .creds div { align-content: start; }
-  .caption, .gl .axes { display: none; }
-  .intro { background: var(--bg); padding-top: 70px; }
-  .index a { grid-template-columns: 2.4rem minmax(0, 1fr); }
-  .index .k { grid-column: 2; }
-  .chapter { padding: 60svh 0 0; min-height: 0; }
-  .chapter .copy { width: 100%; padding: 32px var(--gutter) 110px; background: light-dark(var(--l), var(--d)); border-radius: 36px 36px 0 0; }
-  .no-gl .chapter { padding-top: 0; }
-  .fact b { font-size: clamp(1.9rem, 4.4vw, 2.8rem); }
-  .chapter h3 { font-size: clamp(2rem, 4.9vw, 3.4rem); }
-  .index .t { font-size: clamp(1.45rem, 3.9vw, 2.6rem); }
-  .stop h3 { font-size: clamp(1.5rem, 3.3vw, 2.2rem); }
-  .head, .stop { grid-template-columns: 1fr; }
-  .skills { gap: 10px; }
-  .skill, .skill:nth-child(n) { grid-column: span 6; padding: 24px; border-radius: 28px; }
-  .contact { padding-top: 62svh; }
-  .contact .copy { margin: 0; width: 100%; padding: 32px var(--gutter) 48px; background: var(--bg); border-radius: 36px 36px 0 0; }
-  .contact footer { margin: auto 0 0; padding-inline: var(--gutter); background: var(--bg); }
-  .dock a { padding: 0; min-width: 40px; }
+  .caption, .gl .axes, .index { display: none; }
+
+  .work { display: flex; flex-direction: column; }
+  .intro { display: contents; }
+  .intro .label { padding: 56px var(--gutter) 0; }
+  .intro h2 { padding-inline: var(--gutter); margin: 6px 0 20px; }
+  .earlier { order: 3; margin: 24px var(--gutter) 0; }
+  .dock, .dock.on { position: static; translate: none; visibility: visible; opacity: 1; transform: none; margin: 0 var(--gutter) 14px; justify-content: space-between; box-shadow: none; background: var(--veil); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .dock a { flex: 1; padding: 0; min-width: 0; }
   .dock span { display: none; }
+  .deck { display: flex; align-items: flex-start; gap: 10px; overflow: auto hidden; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); padding-inline: var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain; scroll-margin-top: 140px; transition: height 0.5s var(--fluid); }
+  .deck::-webkit-scrollbar { display: none; }
+  .chapter { flex: 0 0 calc(100% - 26px); scroll-snap-align: start; scroll-snap-stop: always; display: block; min-height: 0; padding: 0; border-radius: 34px; overflow: hidden; background: light-dark(var(--l), var(--d)); }
+  .chapter .copy { width: 100%; padding: 6px 22px 24px; gap: 18px; }
+  .chapter h3 { font-size: clamp(1.7rem, 4.6vw, 3rem); }
+  .copy > p { font-size: 17px; }
+  .fact b { font-size: clamp(1.75rem, 4.4vw, 2.6rem); }
+  .more { display: inline-flex; align-items: center; justify-content: center; justify-self: start; height: 48px; padding: 0 24px; border: 0; border-radius: 99px; background: var(--ink); color: var(--bg); font: inherit; font-weight: 500; cursor: pointer; }
+  .js .chapter:not(.open) :is(.shot, .panel-bottom), .js .chapter:not(.open):has(.facts) .copy > p { display: none; }
+
+  .sheet { padding-block: 72px; }
+  .sheet.flush { padding-top: 0; }
+  .head { grid-template-columns: 1fr; gap: 12px; margin-bottom: 36px; }
+  .stop { grid-template-columns: 1fr; gap: 10px; padding-bottom: 44px; }
+  .when b { font-size: clamp(1.8rem, 4.6vw, 3rem); margin-bottom: 4px; }
+  .stop h3 { font-size: clamp(1.35rem, 3.3vw, 2.2rem); }
+  .stop ul { margin-top: 10px; gap: 5px; font-size: 16px; }
+  .skills { gap: 10px; }
+  .skill, .skill:nth-child(n) { grid-column: span 6; padding: 20px; border-radius: 26px; gap: 22px; justify-content: flex-start; }
+  .contact { padding-top: 0; }
+  .contact .copy { margin: 0; width: 100%; padding: 12px var(--gutter) 0; gap: 20px; }
+  .contact footer { margin: 40px 0 0; padding-inline: var(--gutter); }
 }
 /* Small laptops and tablets on their side */
 @media (min-width: 900px) and (max-width: 1179px) and (orientation: landscape) {
@@ -239,15 +263,17 @@ code { font: 0.92em ui-monospace, 'SF Mono', Menlo, monospace; }
 @media (max-width: 640px) {
   .brand { display: none !important; }
   .site-header { gap: 0; }
+  .links { gap: 8px; }
+  .btn { height: 48px; padding: 0 17px; font-size: 16px; }
   .site-header a { padding: 0 11px; font-size: 14px; }
   .theme-toggle { width: 40px; height: 40px; }
-  .skill:nth-child(n) { grid-column: span 12; }
-  .skill:nth-child(n+5) { gap: 18px; }
+  .skill, .skill:nth-child(n) { padding: 18px 16px; }
+  .skill:nth-child(n) li { font: 400 16px/1.35 'Funnel Sans', sans-serif; letter-spacing: 0; padding-block: 4px; }
+  .skill h3 { font-size: 19px; }
+  .skill em { font-size: 14px; margin-left: 5px; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .panel-top { justify-content: flex-start; }
 }
-/* Phones on their side: keep the little height there is for reading */
-@media (max-height: 480px) { .dock { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

@@ -23,7 +23,6 @@
     <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
   </svg>
   <div class="backdrop" aria-hidden="true"></div>
-  <canvas class="stage" aria-hidden="true"></canvas>
 
   <header class="site-header">
     <a class="brand" href="#top">Aravind Suresh<span>.</span></a>
@@ -41,20 +40,11 @@
 </button>
   </header>
 
-  <nav class="dock" aria-label="Projects">
-    <a href="#p-orchestra"><b>01</b><span><em>Orchestra: plug-and-produce robot arms</em></span></a>
-    <a href="#p-ultron"><b>02</b><span><em>ULTRON: site safety patrol on a Unitree B2</em></span></a>
-    <a href="#p-sepazu"><b>03</b><span><em>Sepazu: guest-service robot for a spa</em></span></a>
-    <a href="#p-vla"><b>04</b><span><em>Surgical instrument handover, SmolVLA</em></span></a>
-    <a href="#p-ur5e"><b>05</b><span><em>AprilTag sorting with a UR5e</em></span></a>
-    <a href="#p-husky"><b>06</b><span><em>Husky AGV navigation</em></span></a>
-    <a href="#p-fruit"><b>07</b><span><em>Machine-vision fruit sorting robot</em></span></a>
-  </nav>
-
   <main>
     <!-- 01 Hero -->
     <section class="hero" id="top" aria-label="Introduction" data-field data-scene="manipulator" style="--l:#fbfbfa;--d:#08090b">
       <h1><span>Aravind</span> <span>Suresh</span></h1>
+      <canvas class="view" aria-hidden="true"></canvas>
       <div class="axes" aria-hidden="true"><span class="axis"><i>A1</i></span><span class="axis"><i>A2</i></span><span class="axis"><i>A3</i></span><span class="axis"><i>A4</i></span><span class="axis"><i>A5</i></span><span class="axis"><i>A6</i></span></div>
       <div class="hero-low">
         <div class="hero-copy">
@@ -100,7 +90,19 @@
         </div>
       </div>
 
+  <nav class="dock" aria-label="Projects">
+      <a href="#p-orchestra"><b>01</b><span><em>Orchestra: plug-and-produce robot arms</em></span></a>
+      <a href="#p-ultron"><b>02</b><span><em>ULTRON: site safety patrol on a Unitree B2</em></span></a>
+      <a href="#p-sepazu"><b>03</b><span><em>Sepazu: guest-service robot for a spa</em></span></a>
+      <a href="#p-vla"><b>04</b><span><em>Surgical instrument handover, SmolVLA</em></span></a>
+      <a href="#p-ur5e"><b>05</b><span><em>AprilTag sorting with a UR5e</em></span></a>
+      <a href="#p-husky"><b>06</b><span><em>Husky AGV navigation</em></span></a>
+      <a href="#p-fruit"><b>07</b><span><em>Machine-vision fruit sorting robot</em></span></a>
+    </nav>
+
+      <div class="deck">
       <article class="chapter right" id="p-orchestra" aria-labelledby="t-orchestra" data-field data-scene="orchestra" data-side="left" style="--l:#fff8df;--d:#06231b">
+        <canvas class="view" aria-hidden="true"></canvas>
         <div class="copy">
         <div class="panel-top">
           <p class="meta"><span class="status"><span class="dot"></span>Winner · HF Desk Hero</span><span>HackLab #2 Berlin · Nov 2026</span><span>Team of 6</span></p>
@@ -131,10 +133,12 @@
             </div>
           </div>
         </div>
+          <button class="more" type="button" aria-expanded="false">Read more</button>
         </div>
       </article>
 
       <article class="chapter left" id="p-ultron" aria-labelledby="t-ultron" data-field data-scene="patrol" data-side="right" style="--l:#fff0e6;--d:#2e1206">
+        <canvas class="view" aria-hidden="true"></canvas>
         <div class="copy">
         <div class="panel-top">
           <p class="meta"><span>CTRL Hackathon, RWTH Aachen · Nov 2026</span><span>Team of 5</span></p>
@@ -161,10 +165,12 @@
             <p class="stack"><span>Python</span><span>FastAPI</span><span>Pydantic</span><span>ReportLab</span><span>ROS 2 / Nav2</span><span>MuJoCo</span><span>JavaScript</span></p>
           </div>
         </div>
+          <button class="more" type="button" aria-expanded="false">Read more</button>
         </div>
       </article>
 
       <article class="chapter right" id="p-sepazu" aria-labelledby="t-sepazu" data-field data-scene="guest" data-side="left" style="--l:#e6f7f5;--d:#03262d">
+        <canvas class="view" aria-hidden="true"></canvas>
         <div class="copy">
         <div class="panel-top">
           <p class="meta"><span>Leukerbad Robotics Hackathon, CH · Nov 2026</span><span>Team of 8</span></p>
@@ -195,10 +201,12 @@
             </div>
           </div>
         </div>
+          <button class="more" type="button" aria-expanded="false">Read more</button>
         </div>
       </article>
 
       <article class="chapter left" id="p-vla" aria-labelledby="t-vla" data-field data-scene="handover" data-side="right" style="--l:#ebf2ff;--d:#07183c">
+        <canvas class="view" aria-hidden="true"></canvas>
         <div class="copy">
         <div class="panel-top">
           <p class="meta"><span>2026</span><span>Personal project</span></p>
@@ -231,10 +239,12 @@
             </div>
           </div>
         </div>
+          <button class="more" type="button" aria-expanded="false">Read more</button>
         </div>
       </article>
 
       <article class="chapter right" id="p-ur5e" aria-labelledby="t-ur5e" data-field data-scene="sorting" data-side="left" style="--l:#f3f0ff;--d:#1c0f38">
+        <canvas class="view" aria-hidden="true"></canvas>
         <div class="copy">
         <div class="panel-top">
           <p class="meta"><span class="status"><span class="dot"></span>In progress</span><span>2026</span><span>Personal project</span></p>
@@ -256,10 +266,12 @@
           <div class="pipeline"><span style="--n:0">camera</span><i>→</i><span style="--n:1">AprilTag pose</span><i>→</i><span style="--n:2">/compute_ik</span><i>→</i><span style="--n:3">move_group + cuMotion</span><i>→</i><span style="--n:4">joint_trajectory_controller</span><i>→</i><span style="--n:5">Isaac Sim</span></div>
           <p class="stack"><span>ROS 2 Jazzy</span><span>Isaac Sim 6</span><span>MoveIt 2</span><span>cuMotion</span><span>ros2_control</span><span>OpenCV</span><span>Docker</span><span>Python</span></p>
         </div>
+          <button class="more" type="button" aria-expanded="false">Read more</button>
         </div>
       </article>
 
       <article class="chapter left" id="p-husky" aria-labelledby="t-husky" data-field data-scene="husky" data-side="right" style="--l:#f1f2ee;--d:#17181a">
+        <canvas class="view" aria-hidden="true"></canvas>
         <div class="copy">
         <div class="panel-top">
           <p class="meta"><span class="status"><span class="dot"></span>Ongoing</span><span>Since Apr 2026</span><span>FAU team project</span></p>
@@ -274,10 +286,12 @@
           <div class="pipeline"><span style="--n:0">lidar · radar · RGB</span><i>→</i><span style="--n:1">SLAM map</span><i>→</i><span style="--n:2">navigation stack</span><i>→</i><span style="--n:3">/cmd_vel</span><i>→</i><span style="--n:4">Husky</span></div>
           <p class="stack"><span>ROS 2</span><span>Navigation stack</span><span>SLAM</span><span>Point clouds</span><span>Sensor integration</span><span>Real hardware</span></p>
         </div>
+          <button class="more" type="button" aria-expanded="false">Read more</button>
         </div>
       </article>
 
       <article class="chapter right" id="p-fruit" aria-labelledby="t-fruit" data-field data-scene="fruit" data-side="left" style="--l:#ffeeea;--d:#330a14">
+        <canvas class="view" aria-hidden="true"></canvas>
         <div class="copy">
         <div class="panel-top">
           <p class="meta"><span>B.Eng. project</span></p>
@@ -292,8 +306,10 @@
           <div class="pipeline"><span style="--n:0">depth camera</span><i>→</i><span style="--n:1">CNN classifier</span><i>→</i><span style="--n:2">Python decision</span><i>→</i><span style="--n:3">PyFirmata</span><i>→</i><span style="--n:4">Embedded C servo control</span></div>
           <p class="stack"><span>Python</span><span>CNN</span><span>OpenCV</span><span>PyFirmata</span><span>Arduino</span><span>Embedded C</span></p>
         </div>
+          <button class="more" type="button" aria-expanded="false">Read more</button>
         </div>
       </article>
+      </div>
     </section>
 
     <!-- 03 Background -->
@@ -386,6 +402,7 @@
 
     <!-- 05 Contact -->
     <section class="contact" id="contact" aria-labelledby="contact-title" data-field data-scene="contact" data-side="right" style="--l:#fbfbfa;--d:#08090b">
+      <canvas class="view" aria-hidden="true"></canvas>
       <div class="copy">
         <p class="label">05 / Contact</p>
         <h2 id="contact-title">Let's talk<br/>robots<span>.</span></h2>
