@@ -313,7 +313,7 @@ export function patrol() {
     { on: line, at: [0.05, -1], text: 'Detector + VLM', show: () => line.material.opacity },
     { on: node(lad, 0.36, 1.1, 0.35), at: [0.55, 1], text: '23-item ladder form' },
   ];
-  return { group: g, update, notes, dir: V(0.3, 0.3, 1), target: V(-0.3, 1.2, 0), size: [5.2, 3.5] };
+  return { group: g, update, notes, dir: V(0.3, 0.3, 1), target: V(-0.4, 1.2, 0), size: [5.5, 3.5] };
 }
 
 // Sepazu: a wheeled quadruped rolls up, greets, and rolls back (half-sine gestures that net to zero)

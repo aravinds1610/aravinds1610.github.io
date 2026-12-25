@@ -91,7 +91,7 @@ h1 { font-size: clamp(2.8rem, 4.6vw, 4.6rem); align-self: end; }
 .earlier b, .repo-link { color: var(--ink); }
 .repo-link { min-height: 44px; }
 .work > :is(.view, .notes) { grid-area: 1 / 2; position: sticky; top: var(--bar); align-self: start; width: calc(100% + 120px); margin-inline: -60px; height: min(calc(100svh - var(--bar) - 60px), 860px); }
-.work > .view { -webkit-mask: linear-gradient(90deg, #0000 32px, #000 92px calc(100% - 92px), #0000 calc(100% - 32px)); mask: linear-gradient(90deg, #0000 32px, #000 92px calc(100% - 92px), #0000 calc(100% - 32px)); }
+.work > .view { -webkit-mask: linear-gradient(90deg, #0000 32px, #000 60px calc(100% - 60px), #0000 calc(100% - 32px)); mask: linear-gradient(90deg, #0000 32px, #000 60px calc(100% - 60px), #0000 calc(100% - 32px)); }
 .gl .work { background-image: radial-gradient(50% 26% at 42% 68%, light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.075)), transparent); }
 
 /* Notes pinned to parts of the robot */

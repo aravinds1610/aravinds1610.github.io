@@ -138,7 +138,7 @@ async function robots() {
   // where the robot stands in its view: centre and available room, as fractions
   const spot = (v) => v.hero ? (stacked.matches ? [0.5, 0.52, 0.94, 0.9] : [0.53, 0.5, 0.88, 0.84]) : stacked.matches ? [0.5, 0.5, 0.86, 0.76] : [0.5, 0.48, 1, 0.78];
   const dir = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), slope = Math.tan(cam.fov * Math.PI / 360);
-  const roomFor = (v) => v.hero || stacked.matches ? v.w * spot(v)[2] : v.w - 90;
+  const roomFor = (v) => v.hero || stacked.matches ? v.w * spot(v)[2] : v.w - 124;
   const scaleFor = (v, s, room) => Math.min(room / s.size[0], v.h * spot(v)[3] / s.size[1]);
   const paint = (v, s, shift, turn, t) => {
     const [x, y] = spot(v), ppu = scaleFor(v, s, roomFor(v));
