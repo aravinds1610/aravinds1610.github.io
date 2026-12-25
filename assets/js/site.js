@@ -81,7 +81,7 @@ linked(); addEventListener('hashchange', linked);
 /* ── Robots ────────────────────────────────────────── */
 async function robots() {
   const THREE = await import('three');
-  const [{ RoomEnvironment }, { scenes, bake }] = await Promise.all([import('../three/RoomEnvironment.js'), import('./robots.js?v=3')]);
+  const [{ RoomEnvironment }, { scenes, bake }] = await Promise.all([import('../three/RoomEnvironment.js'), import('./robots.js?v=4')]);
   const gl = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
   gl.autoClear = false; gl.toneMapping = THREE.NeutralToneMapping;
   gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -136,11 +136,12 @@ async function robots() {
   if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', (e) => { want.x = e.clientX / innerWidth * 2 - 1; want.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
 
   // where the robot stands in its view: centre and available room, as fractions
-  const spot = (v) => v.hero ? (stacked.matches ? [0.5, 0.52, 0.94, 0.9] : [0.53, 0.5, 0.88, 0.84]) : stacked.matches ? [0.5, 0.5, 0.9, 0.9] : [0.5, 0.5, 1, 0.78];
+  const spot = (v) => v.hero ? (stacked.matches ? [0.5, 0.52, 0.94, 0.9] : [0.53, 0.5, 0.88, 0.84]) : stacked.matches ? [0.5, 0.5, 0.86, 0.76] : [0.5, 0.48, 1, 0.78];
   const dir = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), slope = Math.tan(cam.fov * Math.PI / 360);
+  const roomFor = (v) => v.hero || stacked.matches ? v.w * spot(v)[2] : v.w - 90;
+  const scaleFor = (v, s, room) => Math.min(room / s.size[0], v.h * spot(v)[3] / s.size[1]);
   const paint = (v, s, shift, turn, t) => {
-    const [x, y, w, h] = spot(v), room = v.hero || stacked.matches ? v.w * w : v.w - 90;
-    const ppu = Math.min(room / s.size[0], v.h * h / s.size[1]);
+    const [x, y] = spot(v), ppu = scaleFor(v, s, roomFor(v));
     dir.copy(s.dir).normalize().applyAxisAngle(up, turn - look.x * 0.14);
     dir.y = Math.max(0.08, dir.y + look.y * 0.07);
     cam.position.copy(dir.normalize()).multiplyScalar(v.h / (2 * slope * ppu)).add(s.target);
@@ -148,6 +149,30 @@ async function robots() {
     cam.setViewOffset(v.w, v.h, v.w * (0.5 - x) - shift, v.h * (0.5 - y), v.w, v.h);
     s.update(t, look); if (s.cloud) s.cloud.uniforms.s.value = Math.max(2, ppu * 0.026) * ratio;
     s.group.visible = true; gl.clearDepth(); gl.render(world, cam); s.group.visible = false;
+  };
+
+  // notes: the label stays put so it can be read, a line follows the part it names
+  const board = $('.notes'), NS = 'http://www.w3.org/2000/svg', lines = board.appendChild(document.createElementNS(NS, 'svg')), pt = new THREE.Vector3();
+  const tips = [0, 1, 2].map(() => {
+    const line = lines.appendChild(document.createElementNS(NS, 'line')), dot = lines.appendChild(document.createElementNS(NS, 'circle')), label = board.appendChild(document.createElement('span'));
+    dot.setAttribute('r', 4.5); return { line, dot, label, text: '', w: 0, h: 0, alpha: -1 };
+  });
+  const annotate = (v, s, alpha) => {
+    const [x, y] = spot(v), room = roomFor(v), ppu = scaleFor(v, s, room), edge = stacked.matches ? 8 : 64;
+    tips.forEach((tip, i) => {
+      const n = s.notes && s.notes[i], a = n ? alpha * (n.show ? n.show() : 1) : 0;
+      if (a !== tip.alpha) { tip.alpha = a; for (const el of [tip.line, tip.dot, tip.label]) el.style.opacity = a; }
+      if (!a) return;
+      const text = typeof n.text === 'function' ? n.text() : n.text;
+      if (text !== tip.text || !tip.w) { tip.label.textContent = tip.text = text; tip.w = tip.label.offsetWidth; tip.h = tip.label.offsetHeight; }
+      n.on.getWorldPosition(pt).project(cam);
+      const ax = (pt.x + 1) / 2 * v.w, ay = (1 - pt.y) / 2 * v.h;
+      const l = clamp(v.w * x + n.at[0] * s.size[0] / 2 * ppu - tip.w / 2, edge, Math.max(edge, v.w - edge - tip.w)), top = clamp(v.h * y + n.at[1] * s.size[1] / 2 * ppu - tip.h / 2, 4, v.h - tip.h - 4);
+      tip.label.style.transform = `translate(${l.toFixed(1)}px, ${top.toFixed(1)}px)`;
+      tip.dot.setAttribute('cx', ax); tip.dot.setAttribute('cy', ay);
+      tip.line.setAttribute('x1', ax); tip.line.setAttribute('y1', ay);
+      tip.line.setAttribute('x2', clamp(ax, l + 8, l + tip.w - 8)); tip.line.setAttribute('y2', clamp(ay, top + 1, top + tip.h - 1));
+    });
   };
 
   get('manipulator');
@@ -167,7 +192,9 @@ async function robots() {
       if (v.hero) paint(v, get('manipulator'), 0, reduced.matches ? 0 : Math.sin(t * 0.22) * 0.12, time);
       else {
         const p = position(), q = clamp((now - jumped) / 900), arrive = reduced.matches ? 0 : (1 - q) ** 3 * 0.7;
-        for (let i = Math.floor(p); i <= Math.ceil(p); i++) paint(v, get(cards[i].dataset.robot), (i - p) * v.w, (i - p) * 0.8 + arrive, time);
+        const near = Math.round(p), all = near === Math.floor(p) ? [Math.ceil(p), near] : [Math.floor(p), near];
+        for (const i of new Set(all)) paint(v, get(cards[i].dataset.robot), (i - p) * v.w, (i - p) * 0.8 + arrive, time);
+        annotate(v, get(cards[near].dataset.robot), clamp(1 - Math.abs(near - p) * 6) * clamp((q - 0.45) / 0.4)); // the nearest robot was drawn last, so the camera is still on it
       }
       v.ctx.drawImage(gl.domElement, 0, GH - h, w, h, 0, 0, w, h);
     }

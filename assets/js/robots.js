@@ -1,4 +1,5 @@
-// Procedural robots. Every scene is { group, update(t), dir, target, size:[w,h] };
+// Procedural robots. Every scene is { group, update(t), dir, target, size:[w,h], notes };
+// a note is { on: node it points at, at: [x, y] of its label around the robot (-1..1), text, show?: 0..1 };
 // arms and legs are posed with closed-form inverse kinematics, no animation clips.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from '../three/RoundedBoxGeometry.js';
@@ -269,7 +270,12 @@ export function orchestra() {
       m.rotation.y = held ? sum + yaw - a.turn(F[j]) : done ? sum + down(F[j], D[j]) : sum;
     });
   });
-  return { group: g, update, dir: V(0.12, 0.5, 1), target: V(0, 1.15, 0), size: [4.9, 3.5] };
+  const notes = [
+    { on: node(g, 0, 0.72, -0.86), at: [-0.35, -0.98], text: 'Shared zone with locks' },
+    { on: arms[1].a.joints[2], at: [0.62, -0.98], text: 'New arm in < 1 s' },
+    { on: cubes[0][1], at: [-0.15, 0.98], text: 'Work split by reach and time' },
+  ];
+  return { group: g, update, notes, dir: V(0.12, 0.5, 1), target: V(0, 1.15, 0), size: [4.9, 3.5] };
 }
 
 // ULTRON: a B2-class quadruped walks up to a ladder, scans it and backs away
@@ -302,7 +308,12 @@ export function patrol() {
     local(line, -0.4, 0, 0); arr.setXYZ(1, p.x, p.y, p.z);
     local(line, 0.4, 0, 0); arr.setXYZ(2, p.x, p.y, p.z); arr.needsUpdate = true;
   };
-  return { group: g, update, dir: V(0.3, 0.3, 1), target: V(-0.3, 1.2, 0), size: [5.2, 3.5] };
+  const notes = [
+    { on: node(dog.body, 1.04, 0.05, 0), at: [-0.5, -0.72], text: 'B2 camera' },
+    { on: line, at: [0.05, -1], text: 'Detector + VLM', show: () => line.material.opacity },
+    { on: node(lad, 0.36, 1.1, 0.35), at: [0.55, 1], text: '23-item ladder form' },
+  ];
+  return { group: g, update, notes, dir: V(0.3, 0.3, 1), target: V(-0.3, 1.2, 0), size: [5.2, 3.5] };
 }
 
 // Sepazu: a wheeled quadruped rolls up, greets, and rolls back (half-sine gestures that net to zero)
@@ -313,6 +324,7 @@ export function guest() {
   box(sign, M.white, 0.05, 0.62, 0.52, 0, 0.26, 0, 0.02);
   const qr = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.46), new THREE.MeshStandardMaterial({ map: code(), roughness: 0.6 }));
   qr.position.set(0.028, 0.28, 0); qr.rotation.y = PI / 2; sign.add(qr);
+  let gesture = 'bow', making = 0;
   const P = 13, v = V(0, 0, 0), hump = (c, a, b) => sin(clamp((c - a) / (b - a)) * PI);
   const update = (t) => {
     const c = ((t % P) + P) % P, x = -0.55 + 1.1 * (ease(c / 2.6) - ease((c - 9.6) / 2.6));
@@ -323,9 +335,16 @@ export function guest() {
       pitch: -0.3 * hump(c, 2.8, 4.8) ** 2 - 0.13 * wave(5, 6.5, 4) + accel * 6, // bow, nod, lean into the drive
       yaw: 0.2 * wave(6.7, 8.1, 4), roll: 0.22 * hump(c, 8.2, 9.6) ** 2,           // shake, tilt
     }, (i) => v.copy(dog.legs[i].base).setX(dog.legs[i].base.x + x));
+    const g4 = [[2.8, 4.8, 'bow'], [5, 6.5, 'nod'], [6.7, 8.1, 'shake'], [8.2, 9.6, 'tilt']].find(([a, b]) => c > a && c < b);
+    if (g4) gesture = g4[2]; making = g4 ? min(ease((c - g4[0]) / 0.25), ease((g4[1] - c) / 0.25)) : 0;
     dog.legs.forEach((l) => { l.foot.rotation.z = -x / R - l.th.rotation.z - l.ca.rotation.z - dog.body.rotation.z; });
   };
-  return { group: g, update, dir: V(0.75, 0.42, 1), target: V(0, 0.92, 0), size: [4, 2.9] };
+  const notes = [
+    { on: node(sign, 0.03, 0.56, 0), at: [-0.45, -1.05], text: 'Guests scan this to talk to it' },
+    { on: node(dog.body, 0.98, 0.1, 0), at: [0.72, -0.8], text: () => `Gesture: ${gesture}`, show: () => making },
+    { on: node(dog.body, -0.1, -0.12, 0.28), at: [-0.1, 1.08], text: 'Always returns to its start pose' },
+  ];
+  return { group: g, update, notes, dir: V(0.75, 0.42, 1), target: V(0, 0.92, 0), size: [4, 2.9] };
 }
 
 // Instrument handover: two FR3-style arms, a draped table, a steel tray
@@ -362,7 +381,17 @@ export function handover() {
       });
     });
   };
-  return { group: g, update, dir: V(0.1, 0.42, 1), target: V(0, 1.15, 0), size: [5, 3.7] };
+  const busy = node(g), at = V(0, 0, 0); let on = 0;
+  const point = (t) => { // the note follows whichever arm has its turn
+    const n = floor(t / T), u = t / T - n, w = ((n % 2) + 2) % 2;
+    on = min(ease(u / 0.07), ease((1 - u) / 0.07)); g.updateMatrixWorld(true); busy.position.copy(g.worldToLocal(sides[w].a.joints[2].getWorldPosition(at)));
+  };
+  const notes = [
+    { on: busy, at: [0, -1.02], text: 'Correct arm: 48 / 48', show: () => on },
+    { on: node(g, 0, y0 + 0.06, 0.55), at: [0.5, 1.02], text: 'Placed on tray: 2 / 48' },
+    { on: sides[0].tools[1], at: [-0.55, 1.02], text: '~25 px to the model' },
+  ];
+  return { group: g, update: (t) => { update(t); point(t); }, notes, dir: V(0.1, 0.42, 1), target: V(0, 1.15, 0), size: [5, 3.7] };
 }
 
 // UR5e-style arm sorting AprilTag cubes from one conveyor to another
@@ -376,7 +405,12 @@ export function sorting() {
   const parts = [0, 1, 2, 3, 4, 5].map(() => add(a.root, new THREE.BoxGeometry(0.27, 0.27, 0.27), maps[0]));
   // camera on a mast, looking at the pick point
   cyl(g, M.dark, 0.03, 2.5, 1.35, 1.25, -0.7); box(g, M.black, 0.3, 0.12, 0.14, 1.26, 2.44, -0.6, 0.04);
-  return { group: g, dir: V(-0.5, 0.42, 1), target: V(-0.4, 1.05, -0.2), size: [4.6, 3.7],
+  const notes = [
+    { on: node(g, 1.26, 2.44, -0.6), at: [0.05, -1.06], text: 'Camera reads the tag pose' },
+    { on: a.joints[5], at: [0.95, -0.66], text: 'Robotiq 2F-85 gripper' },
+    { on: node(g, 0.89, 0.8, 0.05), at: [0.95, 0.46], text: '~0.3 mm pose error' },
+  ];
+  return { group: g, notes, dir: V(-0.5, 0.42, 1), target: V(-0.4, 1.05, -0.2), size: [4.6, 3.7],
     update: cell(a, parts, { period: 5.8, A: V(1.7, 0.355, 0), places: () => V(0.65, 0.055, 1.4), lift: 0.62, gap: 0.75, open: 0.2, closed: 0.12, infeed, outfeed, dress: (m, id) => { m.material = maps[((id % 3) + 3) % 3]; } }) };
 }
 
@@ -417,7 +451,12 @@ export function husky() {
   });
   g.add(new THREE.Points(geo, cloud));
   const loop = 0.85, w0 = 0.42;
-  return { group: g, cloud, dir: V(0.7, 0.62, 1), target: V(0, 0.55, 0), size: [6, 4.2],
+  const notes = [
+    { on: node(bot, 0.1, 1.72, 0), at: [-0.45, -0.95], text: 'Lidar for the SLAM map' },
+    { on: node(bot, 0.36, 1.38, 0.1), at: [0.55, -0.78], text: 'RGB camera' },
+    { on: node(bot, 0.83, 0.98, 0), at: [0.3, 0.95], text: 'Radar' },
+  ];
+  return { group: g, cloud, notes, dir: V(0.7, 0.62, 1), target: V(0, 0.55, 0), size: [6, 4.2],
     update(t) {
       const th = t * w0; bot.position.set(loop * cos(th), 0, loop * sin(th)); bot.rotation.y = atan2(-cos(th), -sin(th));
       wheels.forEach(({ w, z }) => { w.rotation.z = -th * (loop - z * 0.6) / R; }); // inner wheels turn slower
@@ -445,9 +484,16 @@ export function fruit() {
   };
   crate(-0.1, 1.3, [0, 0, 1]); crate(-1.2, 1.45, [2]);
   cyl(g, M.dark, 0.03, 2.2, 1.35, 1.1, -0.75); box(g, M.black, 0.42, 0.1, 0.12, 1.2, 2.16, -0.65, 0.04);
-  return { group: g, dir: V(-0.45, 0.42, 1), target: V(-0.2, 0.85, -0.2), size: [4.3, 4],
-    update: cell(a, parts, { period: 5.4, A: V(1.6, 0.82, 0), places: (k) => bad(k) ? V(-0.35, 0.36, 1.45) : V(0.75, 0.36, 1.3), lift: 0.6, open: 0.26, closed: 0.17, infeed,
-      dress: (m, id) => { m.material = bad(id) ? skin[2] : skin[((id % 3) + 3) % 3]; } }) };
+  const notes = [
+    { on: node(g, 1.2, 2.16, -0.65), at: [0.1, -1.02], text: 'Depth camera' },
+    { on: node(a.joints[5], 0, 0.3, 0), at: [0.95, -0.5], text: () => bad(turn) ? 'CNN: defect' : 'CNN: good fruit', show: () => held },
+    { on: node(g, -1.2, 0.36, 1.8), at: [-0.35, 1.02], text: 'Defects go here' },
+  ];
+  let turn = 0, held = 0; const P = 5.4;
+  const run = cell(a, parts, { period: 5.4, A: V(1.6, 0.82, 0), places: (k) => bad(k) ? V(-0.35, 0.36, 1.45) : V(0.75, 0.36, 1.3), lift: 0.6, open: 0.26, closed: 0.17, infeed,
+      dress: (m, id) => { m.material = bad(id) ? skin[2] : skin[((id % 3) + 3) % 3]; } });
+  return { group: g, notes, dir: V(-0.45, 0.42, 1), target: V(-0.2, 0.85, -0.2), size: [4.3, 4],
+    update(t) { run(t); turn = floor(t / P); const u = t / P - turn; held = min(ease((u - 0.14) / 0.06), ease((0.74 - u) / 0.05)); } };
 }
 
 /* ── Merge everything that moves together: a fraction of the draw calls ── */
